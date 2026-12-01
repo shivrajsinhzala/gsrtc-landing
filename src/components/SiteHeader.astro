@@ -5,19 +5,17 @@ interface Props {
   lang: Locale;
   /** The homepage shows section links; a guide page has no #features to jump to. */
   variant?: 'home' | 'page';
+  hasTranslation?: boolean;
+  enHref?: string;
+  guHref?: string;
 }
 
-const { lang, variant = 'page' } = Astro.props;
+const { lang, variant = 'page', hasTranslation = false, enHref = '/', guHref = '/gu' } = Astro.props;
 const t = useTranslations(lang);
 const home = lang === 'gu' ? '/gu' : '/';
 
-// The language switch is a pair of real links, not a script that rewrites the page. That is the
-// whole point of the move to build-time i18n: a crawler follows a link, it does not click a
-// toggle, so this is what makes the Gujarati edition indexable at all.
-//
-// Only the homepage exists in both languages today, so the switch is shown only there — a
-// switch that silently kept you on the same English page would be a worse lie than no switch.
-const showLangSwitch = variant === 'home';
+// Show the switch wherever a genuine translation exists for the current document.
+const showLangSwitch = hasTranslation || variant === 'home';
 ---
 
 <a class="skip" href="#main"><Fragment set:html={t.skipToContent} /></a>
@@ -38,9 +36,9 @@ const showLangSwitch = variant === 'home';
       </>
     ) : (
       <>
-        <a href="/#features"><Fragment set:html={t.navFeatures} /></a>
-        <a href="/#guides"><Fragment set:html={t.navGuides} /></a>
-        <a href="/#faq">FAQ</a>
+        <a href={`${home}#features`}><Fragment set:html={t.navFeatures} /></a>
+        <a href={`${home}#guides`}><Fragment set:html={t.navGuides} /></a>
+        <a href={`${home}#faq`}>FAQ</a>
       </>
     )}
   </nav>
@@ -55,8 +53,8 @@ const showLangSwitch = variant === 'home';
     </button>
     {showLangSwitch && (
       <div class="lang" role="group" aria-label="Language">
-        <a href="/" hreflang="en-IN" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
-        <a href="/gu" hreflang="gu-IN" lang="gu" aria-current={lang === 'gu' ? 'page' : undefined}>ગુજરાતી</a>
+        <a href={enHref} hreflang="en-IN" aria-current={lang === 'en' ? 'page' : undefined}>EN</a>
+        <a href={guHref} hreflang="gu-IN" lang="gu" aria-current={lang === 'gu' ? 'page' : undefined}>ગુજરાતી</a>
       </div>
     )}
     {/* The span is hidden below 480px: the full label was the single biggest cause of this

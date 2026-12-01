@@ -3,6 +3,7 @@ import Base from './Base.astro';
 import AdSlot from '../components/AdSlot.astro';
 import { rewriteInternalLinks, rewriteHref } from '../lib/links.mjs';
 import { DATE_PUBLISHED, DATE_MODIFIED } from '../data/site-dates.mjs';
+import { useTranslations, TRANSLATED_SLUGS, type Locale } from '../i18n/ui';
 
 /**
  * The shell every guide, route and city page shares — a direct port of the template that
@@ -28,31 +29,39 @@ interface Props {
   faq?: { q: string; a: string }[];
   howTo?: unknown;
   crumbLabel: string;
+  lang?: Locale;
+  hasTranslation?: boolean;
 }
 
 const {
   slug, title, description, ogTitle, ogDescription,
-  eyebrow = 'Guide', h1, lede, body, plateForm = true,
-  closerH = 'Track your bus now', related = [], faq = [], howTo, crumbLabel,
+  eyebrow, h1, lede, body, plateForm = true,
+  closerH, related = [], faq = [], howTo, crumbLabel,
+  lang = 'en',
+  hasTranslation: hasTranslationProp,
 } = Astro.props;
 
+const isGu = lang === 'gu';
+const t = useTranslations(lang);
 const SITE = 'https://gsrtc.shivrajsinh.in';
+const pagePath = isGu ? `gu/${slug}` : slug;
+const pageUrl = `${SITE}/${pagePath}`;
+const homeUrl = isGu ? `${SITE}/gu` : `${SITE}/`;
+const inLanguage = isGu ? 'gu-IN' : 'en-IN';
+const resolvedEyebrow = eyebrow ?? (isGu ? 'માર્ગદર્શિકા' : 'Guide');
+const resolvedCloserH = closerH ?? (isGu ? 'અત્યારે જ તમારી બસ ટ્રેક કરો' : 'Track your bus now');
+const hasTranslation = hasTranslationProp ?? TRANSLATED_SLUGS.has(slug);
 /*
- * One unit per page, deliberately.
- *
- * These pages are short — the median body is 921 characters and 65 of the 66 are under 1,500,
- * so about 150 words. Two manual units plus Auto Ads on a page that length is more advertisement
- * than article, and the numbers said so: between 2 and 3 September impressions went 603 -> 2,233
- * while impression RPM fell $0.49 -> $0.17 and Active View viewability fell 69% -> 46%. Earnings
- * only rose because traffic rose; each impression was worth a third as much and over half were
- * never seen.
- *
- * The unit that went was the one after the FAQ: it sat below a `<details>` accordion that is
- * collapsed by default, near the bottom of an already short page, which is exactly the placement
- * that produces an impression nobody looks at. Slot 4425907657 is retired rather than moved —
- * this page does not have the length to carry a second one anywhere.
+ * Distinct slot IDs per placement + lazy mounting below the fold:
+ * reusing one slot ID (`5213571252`) across 3 slots caused AdSense to drop duplicate
+ * requests (~27% coverage). Top loads immediately with `2791501592`, mid-content lazy-loads
+ * `5213571252`, and bottom lazy-loads `1274326246` only when scrolled into view.
  */
-const AD_SLOTS = { inContent: '5213571252' };
+const AD_SLOTS = {
+  top: '2791501592',
+  inContent: '5213571252',
+  bottom: '1274326246',
+};
 
 const jsonLd: unknown[] = [
   {
@@ -60,8 +69,8 @@ const jsonLd: unknown[] = [
     '@type': 'WebPage',
     name: title,
     description: description,
-    url: `${SITE}/${slug}`,
-    inLanguage: 'en-IN',
+    url: pageUrl,
+    inLanguage: inLanguage,
     datePublished: DATE_PUBLISHED,
     dateModified: DATE_MODIFIED,
     isPartOf: {
@@ -117,10 +126,10 @@ const jsonLd: unknown[] = [
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'GSRTC Bus Tracker', item: `${SITE}/` },
+      { '@type': 'ListItem', position: 1, name: 'GSRTC Bus Tracker', item: homeUrl },
       // Points at the new extensionless URL, not the `.html` the old build emitted — a
       // breadcrumb advertising a URL that only 301s is a needless extra hop for a crawler.
-      { '@type': 'ListItem', position: 2, name: crumbLabel, item: `${SITE}/${slug}` },
+      { '@type': 'ListItem', position: 2, name: crumbLabel, item: pageUrl },
     ],
   },
 ];
@@ -129,6 +138,7 @@ if (faq.length) {
   jsonLd.push({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    inLanguage: inLanguage,
     mainEntity: faq.map(({ q, a }) => ({
       '@type': 'Question',
       name: q,
@@ -144,8 +154,9 @@ const relatedLinks = related.map((r) => ({ ...r, href: rewriteHref(r.href) }));
 <Base
   title={title}
   description={description}
-  path={slug}
-  lang="en"
+  path={pagePath}
+  lang={lang}
+  hasTranslation={hasTranslation}
   ogType="article"
   headerVariant="page"
   jsonLd={jsonLd}
@@ -153,32 +164,32 @@ const relatedLinks = related.map((r) => ({ ...r, href: rewriteHref(r.href) }));
   <main id="main">
 
   <section class="wrap section narrow hero-section">
-    <p class="eyebrow">{eyebrow}</p>
+    <p class="eyebrow">{resolvedEyebrow}</p>
     <h1>{h1}</h1>
     <p class="lede"><Fragment set:html={lede} /></p>
     {plateForm && (
       <>
         <form class="plate" id="plate-form" style="margin-top:1.5rem">
-          <label class="sr" for="plate">Bus number plate</label>
+          <label class="sr" for="plate">{t.plateLabel}</label>
           <svg class="plate-search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
           <input id="plate" name="plate" type="text" inputmode="latin" autocomplete="off" placeholder="GJ-18-ZT-1028" />
-          <button class="btn primary" type="submit">Track</button>
+          <button class="btn primary" type="submit">{t.track}</button>
         </form>
         <p class="cta-alt">
-          <a class="btn ghost lg" href="https://tracker.shivrajsinh.in">Open the app</a>
-          <span>Free, no account. Search by route if you do not have a bus number.</span>
+          <a class="btn ghost lg" href="https://tracker.shivrajsinh.in">{t.openApp}</a>
+          <span>{t.ctaAltNote}</span>
         </p>
       </>
     )}
   </section>
 
-  <AdSlot slot={AD_SLOTS.inContent} label="Sponsored advertisement" />
+  <AdSlot slot={AD_SLOTS.top} label={isGu ? 'જાહેરાત' : 'Sponsored advertisement'} />
 
   <section class="wrap section narrow guide-content">
     <Fragment set:html={bodyHtml} />
     {relatedLinks.length > 0 && (
       <div class="related-links-block" style="margin-top:2.2rem">
-        <h2 class="reveal">Related</h2>
+        <h2 class="reveal">{isGu ? 'સંબંધિત માર્ગદર્શિકા' : 'Related'}</h2>
         <ul class="reveal">
           {relatedLinks.map((r) => <li><a href={r.href} set:html={r.label} /></li>)}
         </ul>
@@ -186,12 +197,12 @@ const relatedLinks = related.map((r) => ({ ...r, href: rewriteHref(r.href) }));
     )}
   </section>
 
-  <AdSlot slot={AD_SLOTS.inContent} label="In-content advertisement" />
+  <AdSlot slot={AD_SLOTS.inContent} label={isGu ? 'જાહેરાત' : 'In-content advertisement'} />
 
   {faq.length > 0 && (
     <section id="faq" class="band">
       <div class="wrap section narrow">
-        <h2>Questions people ask</h2>
+        <h2>{t.faqH}</h2>
         <div class="faq">
           {faq.map(({ q, a }) => (
             <details class="reveal" name="faq">
@@ -204,13 +215,13 @@ const relatedLinks = related.map((r) => ({ ...r, href: rewriteHref(r.href) }));
     </section>
   )}
 
-  <AdSlot slot={AD_SLOTS.inContent} label="Advertisement" />
+  <AdSlot slot={AD_SLOTS.bottom} label={isGu ? 'જાહેરાત' : 'Advertisement'} lazy={true} />
 
   <section class="wrap section-closer">
     <div class="closer">
-      <h2>{closerH}</h2>
-      <p class="sub">Type a plate, or search a route. Free, no account.</p>
-      <a class="btn primary lg" href="https://tracker.shivrajsinh.in">Open GSRTC Bus Tracker</a>
+      <h2>{resolvedCloserH}</h2>
+      <p class="sub">{isGu ? 'બસ નંબર લખો અથવા રૂટ શોધો. મફત, લોગિન વગર.' : 'Type a plate, or search a route. Free, no account.'}</p>
+      <a class="btn primary lg" href="https://tracker.shivrajsinh.in">{t.openApp3}</a>
     </div>
   </section>
 

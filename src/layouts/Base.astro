@@ -36,6 +36,16 @@ const AD_CLIENT = 'ca-pub-7164999486301748';
 const canonical = path === '' ? `${SITE}/` : `${SITE}/${path}`;
 const ogImage = `${SITE}/icons/og-image.png`;
 const htmlLang = lang === 'gu' ? 'gu-IN' : 'en-IN';
+const normalizedPath = (path || '').replace(/^\/+|\/+$/g, '');
+const baseSlug = normalizedPath === 'gu'
+  ? ''
+  : normalizedPath.startsWith('gu/')
+    ? normalizedPath.slice(3)
+    : normalizedPath;
+const enRel = baseSlug ? `/${baseSlug}` : '/';
+const guRel = baseSlug ? `/gu/${baseSlug}` : '/gu';
+const enAbs = `${SITE}${enRel}`;
+const guAbs = `${SITE}${guRel}`;
 ---
 
 <!doctype html>
@@ -66,9 +76,9 @@ const htmlLang = lang === 'gu' ? 'gu-IN' : 'en-IN';
     English — which is how a site gets its alternates ignored wholesale. */}
 {hasTranslation && (
   <>
-    <link rel="alternate" hreflang="en-IN" href={`${SITE}/`} />
-    <link rel="alternate" hreflang="gu-IN" href={`${SITE}/gu`} />
-    <link rel="alternate" hreflang="x-default" href={`${SITE}/`} />
+    <link rel="alternate" hreflang="en-IN" href={enAbs} />
+    <link rel="alternate" hreflang="gu-IN" href={guAbs} />
+    <link rel="alternate" hreflang="x-default" href={enAbs} />
   </>
 )}
 
@@ -107,7 +117,13 @@ const htmlLang = lang === 'gu' ? 'gu-IN' : 'en-IN';
 </head>
 <body>
 
-<SiteHeader lang={lang} variant={headerVariant} />
+<SiteHeader
+  lang={lang}
+  variant={headerVariant}
+  hasTranslation={hasTranslation}
+  enHref={enRel}
+  guHref={guRel}
+/>
 
 <slot />
 

@@ -76,7 +76,7 @@ export const CITY = {
 };
 
 /** Name back to key, so a CITY object can be turned into the key its route slug is built from. */
-const CITY_KEY = Object.fromEntries(Object.entries(CITY).map(([k, v]) => [v.name, k]));
+export const CITY_KEY = Object.fromEntries(Object.entries(CITY).map(([k, v]) => [v.name, k]));
 
 /**
  * The /gsrtc-bus-timetable corridor table. Its rows used to be typed in by hand ("every 15-30
@@ -84,7 +84,7 @@ const CITY_KEY = Object.fromEntries(Object.entries(CITY).map(([k, v]) => [v.name
  * GSRTC's real timings, so they are now built from the same data (src/data/timetables.mjs).
  * A corridor without data gets dashes rather than a guess.
  */
-const TOP_CORRIDORS = [
+export const TOP_CORRIDORS = [
   ['ahmedabad', 'rajkot'], ['ahmedabad', 'surat'], ['ahmedabad', 'vadodara'], ['surat', 'rajkot'],
   ['vadodara', 'surat'], ['ahmedabad', 'bhavnagar'], ['ahmedabad', 'jamnagar'], ['rajkot', 'jamnagar'],
 ];
@@ -274,8 +274,8 @@ const FEATURE_PAGES = [
   },
   {
     slug: 'gsrtc-bus-timetable',
-    title: 'GSRTC Bus Time Table 2026: Gujarat ST Bus Schedule & Timings',
-    description: 'GSRTC bus time table 2026: Check Gujarat ST bus departure timings, first & last bus schedules, Express, Gurjarnagri, Sleeper & Volvo routes across all 19,026 stations.',
+    title: 'GSRTC Bus Time Table 2026: Gujarat ST Schedule & Timings',
+    description: 'GSRTC bus time table 2026: Check Gujarat ST departure timings, first & last buses, Express, Gurjarnagri, Sleeper & Volvo schedules across 19,026 stops.',
     crumbLabel: 'GSRTC bus time table',
     h1: 'GSRTC bus time table & daily schedule: search any two stations',
     lede: 'Looking for Gujarat ST bus timings? Search timetables across all 19,026 stations, check express and Gurjarnagri departures, first/last bus times, and monitor running buses live.',
@@ -375,8 +375,10 @@ const FEATURE_PAGES = [
       { q: 'How do I check GSRTC bus ticket price with the timetable?', a: 'Estimated fares for Ordinary (~₹0.80/km), Express (~₹0.95/km), and Gurjarnagri (~₹1.05/km) are displayed in our fare chart guide. Advance reservation tickets can be booked online via GSRTC portal or redBus.' },
     ],
     related: [
+      { href: '/', label: 'Live GSRTC ST bus tracking map & timetable hub' },
       { href: '/gsrtc-bus-fare-ticket-price', label: 'GSRTC bus fare chart and ticket price calculator' },
       { href: '/gsrtc-online-booking-pnr-tracking', label: 'GSRTC PNR tracking & online ticket booking status' },
+      { href: '/gsrtc-bus-pass-online', label: 'GSRTC e-Pass login, student pass apply & status' },
       { href: '/gsrtc-bus-stand-helpline-numbers', label: 'All 26 Gujarat ST bus stand enquiry phone numbers' },
       { href: '/gsrtc-tracker', label: 'GSRTC tracker — what it is and how it compares' },
     ],
@@ -506,7 +508,7 @@ const FEATURE_PAGES = [
     slug: 'gsrtc-bus-stand-helpline-numbers',
     plateForm: false,
     title: 'GSRTC Bus Stand Phone Numbers: 26 Gujarat Depots (2026)',
-    description: 'GSRTC bus stand and depot enquiry numbers for all 26 Gujarat depots: Ahmedabad, Vadodara, Surat, Rajkot, Jamnagar and more. Toll-free 1800 233 6666. Tap to call.',
+    description: 'GSRTC bus stand & depot enquiry numbers for all 26 Gujarat depots: Ahmedabad, Vadodara, Surat, Rajkot, Jamnagar. Toll-free 1800 233 6666. Tap to call.',
     crumbLabel: 'GSRTC bus stand helplines',
     h1: 'GSRTC bus stand enquiry & depot phone directory',
     lede: 'Direct contact numbers for Gujarat ST bus depots, divisional control rooms, and 24x7 customer support across all 16 GSRTC administrative divisions.',
@@ -588,8 +590,8 @@ const FEATURE_PAGES = [
     // (1,000-5,000 impressions a day, Sep 5-29) until three rewrites on Sep 28-29 dropped
     // "Portal Login"; from Oct 1 it fell to ~350 a day at position 6-7 while the rest of the site
     // held steady. "gsrtc e pass" is a portal-login search, and the title should say so.
-    title: 'GSRTC e-Pass Online Apply 2026: Student Pass & Portal Login',
-    description: 'Official GSRTC e-Pass guide: Direct pass.gsrtc.in portal login, student & ITI concession pass apply form, required documents, fees & live pass status.',
+    title: 'GSRTC e-Pass System: pass.gsrtc.in Portal Login & Apply',
+    description: 'Access GSRTC e-Pass System (pass.gsrtc.in): student & ITI 80% concession pass apply, renewal, document checklist, and live pass status check.',
     crumbLabel: 'GSRTC e-pass & bus pass',
     h1: 'GSRTC bus pass & e-pass online: apply, renew & status check',
     lede: 'Daily student, ITI, or office commuter? Apply for or renew your Gujarat ST bus pass on pass.gsrtc.in, track e-Pass application status, and track your daily bus live.',
@@ -639,7 +641,7 @@ const FEATURE_PAGES = [
   </ul>
 
   <h2 class="reveal">Pairing your daily pass with live GPS tracking</h2>
-  <p class="reveal">Once your pass is active, avoid unnecessary waiting at rural bus stands or city pick-up stops. Open <a href="${APP}">ST Tracker</a> on your phone to track your designated morning and evening bus live on a map. With AIS-140 telematics refreshed every 20 seconds, you can leave home exactly when your bus is approaching.</p>`,
+  <p class="reveal">Once your pass is active, avoid unnecessary waiting at rural bus stands or city pick-up stops. Use our <a href="/">GSRTC live bus tracking portal</a> or open <a href="${APP}">ST Tracker</a> on your phone to track your designated morning and evening bus live on a map. If you also travel on express reservation routes, check <a href="/gsrtc-online-booking-pnr-tracking">GSRTC online booking &amp; PNR status</a> or search all <a href="/gsrtc-bus-timetable">GSRTC bus timetables</a> before leaving home.</p>`,
     howTo: {
       '@context': 'https://schema.org',
       '@type': 'HowTo',

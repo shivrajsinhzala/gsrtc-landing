@@ -288,6 +288,12 @@ export const locales = ['en', 'gu'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'en';
 
+export const TRANSLATED_SLUGS = new Set([
+  'gsrtc-bus-timetable',
+  'gsrtc-online-booking-pnr-tracking',
+  'gsrtc-bus-stand-helpline-numbers',
+]);
+
 export function useTranslations(lang: Locale) {
   // Gujarati falls back to English per key rather than per page: a missing translation should
   // show the English line, not an empty element.
@@ -295,13 +301,11 @@ export function useTranslations(lang: Locale) {
 }
 
 /**
- * A link to another page on this site, in the reader's language.
- *
- * Only the homepage exists in Gujarati today, so every other slug resolves to its English URL
- * whichever language the reader is in — a /gu/ URL that served English body copy would be a
- * worse outcome than an honest English link. See src/i18n/README.md.
+ * A link to another page on this site, in the reader's language when a full human translation
+ * exists — slugs without a Gujarati page stay on their English URL. See src/i18n/README.md.
  */
 export function localeHref(lang: Locale, slug: string): string {
   if (slug === '') return lang === 'en' ? '/' : '/gu';
+  if (lang === 'gu' && TRANSLATED_SLUGS.has(slug)) return `/gu/${slug}`;
   return `/${slug}`;
 }

@@ -758,6 +758,15 @@ a { color: inherit; }
   transition: opacity .2s ease;
 }
 
+.ad-slot-wrap:not(.ad-filled):not(.ad-unfilled):not([hidden]) {
+  min-height: 118px;
+}
+
+.ad-slot-wrap.ad-filled {
+  min-height: 0 !important;
+  height: auto !important;
+}
+
 /* Clean collapse when AdSense explicitly reports unfilled or ad container is empty */
 .ad-slot-wrap[hidden],
 .ad-slot-wrap.ad-unfilled,
@@ -790,6 +799,10 @@ ins.adsbygoogle {
   grid-column: 1 / -1 !important;
   text-align: center !important;
   border-radius: var(--r-sm) !important;
+}
+
+ins.adsbygoogle.ad-slot:not([data-ad-status="filled"]) {
+  min-height: 100px;
 }
 
 /* ------------------------------------------------------------------ Auto-Ads Layout Resilience */

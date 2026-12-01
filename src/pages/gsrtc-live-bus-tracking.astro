@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
 import { DATE_PUBLISHED, DATE_MODIFIED } from '../data/site-dates.mjs';
 
 /**
@@ -124,10 +125,7 @@ const jsonLd = [
   </form>
 </section>
 
-<section class="wrap ad-slot-wrap" aria-label="Advertisement">
-  <p class="ad-label">Advertisement</p>
-  <ins class="adsbygoogle ad-slot" style="display:block" data-ad-client="ca-pub-7164999486301748" data-ad-slot="8460038937" data-ad-format="auto" data-full-width-responsive="true"></ins>
-</section>
+<AdSlot slot="5213571252" label="Sponsored advertisement" />
 
 <section class="wrap section narrow">
   <h2 class="reveal">Where the position comes from</h2>
@@ -151,10 +149,7 @@ const jsonLd = [
   <p class="reveal">A single position is useful, but the fuller picture — every stop on the route, which ones the bus has already reached, and the real time it reached each — is what turns "somewhere on the highway" into "past Wankaner, running about 8 minutes late." That comes from the same trip data, read stop by stop rather than as one live point. See it on the <a href="/#features">Routes screen</a>.</p>
 </section>
 
-<section class="wrap ad-slot-wrap" aria-label="Advertisement">
-  <p class="ad-label">Advertisement</p>
-  <ins class="adsbygoogle ad-slot" style="display:block" data-ad-client="ca-pub-7164999486301748" data-ad-slot="8460038937" data-ad-format="auto" data-full-width-responsive="true"></ins>
-</section>
+<AdSlot slot="4042767848" label="Advertisement" lazy={true} />
 
 <section id="faq" class="band">
   <div class="wrap section narrow">

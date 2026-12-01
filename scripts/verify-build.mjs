@@ -96,7 +96,16 @@ for (const p of builtPaths) {
 if (!canonicalIssues) pass(`every page carries a correct self-referential canonical (${builtPaths.size} pages)`);
 
 // --- 4. hreflang only where a translation exists ----------------------------------------
-const translated = new Set(['/', '/gu']);
+const translated = new Set([
+  '/',
+  '/gu',
+  '/gsrtc-bus-timetable',
+  '/gu/gsrtc-bus-timetable',
+  '/gsrtc-online-booking-pnr-tracking',
+  '/gu/gsrtc-online-booking-pnr-tracking',
+  '/gsrtc-bus-stand-helpline-numbers',
+  '/gu/gsrtc-bus-stand-helpline-numbers',
+]);
 let hreflangIssues = 0;
 for (const p of builtPaths) {
   const file = fileFor(p);
@@ -107,11 +116,15 @@ for (const p of builtPaths) {
 }
 if (!hreflangIssues) pass('hreflang is declared on exactly the pages that are translated');
 
-// --- 5. The Gujarati homepage is actually Gujarati before any JS ------------------------
-const gu = fs.readFileSync(fileFor('/gu'), 'utf8');
-if (!/[઀-૿]/.test(gu)) fail('/gu contains no Gujarati characters in its served HTML');
-else if (!/<html[^>]+lang="gu-IN"/.test(gu)) fail('/gu does not declare lang="gu-IN"');
-else pass('/gu is served as Gujarati HTML with lang="gu-IN" (no JS required)');
+// --- 5. All Gujarati pages are actually Gujarati before any JS --------------------------
+const guPages = [...translated].filter((p) => p === '/gu' || p.startsWith('/gu/'));
+let guIssues = 0;
+for (const gp of guPages) {
+  const gu = fs.readFileSync(fileFor(gp), 'utf8');
+  if (!/[઀-૿]/.test(gu)) { fail(`${gp} contains no Gujarati characters in its served HTML`); guIssues++; }
+  else if (!/<html[^>]+lang="gu-IN"/.test(gu)) { fail(`${gp} does not declare lang="gu-IN"`); guIssues++; }
+}
+if (!guIssues) pass(`all ${guPages.length} Gujarati pages serve Gujarati HTML with lang="gu-IN" (no JS required)`);
 
 // --- 6. Depot numbers agree between the directory page and the per-depot pages ----------
 /*

@@ -1,0 +1,150 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+import { CITY, CITY_KEY, TOP_CORRIDORS } from '../../data/pages.data.mjs';
+import { directionTimetable, clock12, duration } from '../../data/timetables.mjs';
+
+const APP = 'https://tracker.shivrajsinh.in';
+
+function topCorridorRowGu(a: (typeof CITY)[keyof typeof CITY], b: (typeof CITY)[keyof typeof CITY]) {
+  const tt = directionTimetable(a.id, b.id);
+  const slug = `${CITY_KEY[a.name]}-${CITY_KEY[b.name]}-bus`;
+  const cells = tt
+    ? [
+        `${tt.services.length} બસ (${a.guj} → ${b.guj})`,
+        clock12(tt.first.time),
+        clock12(tt.last.time),
+        [tt.km ? `${Math.round(tt.km)} કિમી` : '', tt.typicalMins ? `~${duration(tt.typicalMins)}` : ''].filter(Boolean).join(' · ') || '—',
+      ]
+    : ['—', '—', '—', '—'];
+  return `<tr><td><b>${a.guj} ↔ ${b.guj}</b></td>${cells.map((c) => `<td>${c}</td>`).join('')}<td><a href="/${slug}">સમયપત્રક જુઓ →</a></td></tr>`;
+}
+
+const corridorRowsHtml = TOP_CORRIDORS.map(([a, b]) =>
+  topCorridorRowGu(CITY[a as keyof typeof CITY], CITY[b as keyof typeof CITY]),
+).join('\n      ');
+
+const title = 'ગુજરાત ST બસ ટાઈમ ટેબલ 2026: GSRTC સમયપત્રક';
+const description = 'GSRTC ગુજરાત ST બસ ટાઈમ ટેબલ 2026: અમદાવાદ, રાજકોટ, સુરત, વડોદરા સહિત 19,026 સ્ટેશનની પ્રથમ-છેલ્લી બસ, એક્સપ્રેસ અને ગુર્જરનગરી સમયપત્રક.';
+
+const body = `
+  <div class="utility-action-box google-anno-skip">
+    <h3>તાત્કાલિક ગુજરાત ST બસ ટાઈમ ટેબલ અને સમયપત્રક શોધો</h3>
+    <p>ગુજરાતના કોઈપણ બે બસ સ્ટેશન વચ્ચે નિયમિત ઉપડતી બસો અને લાઈવ GPS કાઉન્ટડાઉન સાથે ચાલુ બસો જુઓ:</p>
+    <div class="utility-action-btns">
+      <a class="btn primary" href="${APP}/?from=464&amp;to=470&amp;fromName=Ahmedabad&amp;toName=Rajkot">અમદાવાદ ↔ રાજકોટ સમયપત્રક</a>
+      <a class="btn primary" href="${APP}/?from=464&amp;to=505&amp;fromName=Ahmedabad&amp;toName=Surat">અમદાવાદ ↔ સુરત સમયપત્રક</a>
+      <a class="btn" href="${APP}/?from=464&amp;to=502&amp;fromName=Ahmedabad&amp;toName=Vadodara">અમદાવાદ ↔ વડોદરા</a>
+      <a class="btn" href="${APP}/?from=505&amp;to=470&amp;fromName=Surat&amp;toName=Rajkot">સુરત ↔ રાજકોટ</a>
+    </div>
+    <div class="utility-action-badges">
+      <span class="utility-badge highlight">તમામ 19,026 ગુજરાત ST સ્ટોપ</span>
+      <span class="utility-badge">લાઈવ વિલંબ કાઉન્ટડાઉન</span>
+      <span class="utility-badge">એક્સપ્રેસ, ગુર્જરનગરી અને સ્લીપર</span>
+    </div>
+  </div>
+
+  <h2 class="reveal">ગુજરાત ST બસના મુખ્ય રૂટનું ટાઈમ ટેબલ અને ઉપડવાનો સમય</h2>
+  <p class="reveal">ગુજરાત રાજ્ય માર્ગ વાહન વ્યવહાર નિગમ (GSRTC) દરરોજ 8,554 કરતાં વધુ બસો ચલાવે છે, જે મુખ્ય વ્યાપારી શહેરો, જિલ્લા મથકો અને ગામડાંઓને જોડે છે. નીચેની યાદીમાં ગુજરાતના વ્યસ્ત રૂટ પરની ઉપલબ્ધ બસોની સંખ્યા, પ્રથમ અને છેલ્લી બસનો સમય તથા અંદાજિત મુસાફરીનો સમય આપેલો છે:</p>
+  <div class="table-wrap google-anno-skip">
+  <table class="reveal route-facts">
+    <thead>
+      <tr>
+        <th>મુખ્ય રૂટ</th>
+        <th>નોંધાયેલી બસો</th>
+        <th>પ્રથમ બસ</th>
+        <th>છેલ્લી બસ</th>
+        <th>અંતર / અંદાજિત સમય</th>
+        <th>સંપૂર્ણ સમયપત્રક</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${corridorRowsHtml}
+    </tbody>
+  </table>
+  </div>
+
+  <h2 class="reveal">કોઈપણ બે સ્ટેશન વચ્ચે GSRTC ટાઈમ ટેબલ કેવી રીતે શોધવું?</h2>
+  <p class="reveal">બસ ડેપોના બોર્ડ પર માત્ર તે જ સ્ટેશનથી ઉપડતી બસો લખેલી હોય છે, જ્યારે <a href="${APP}">ST Tracker</a> પર તમે મોટા બસ પોર્ટ (રાણીપ, ગીતા મંદિર, વડોદરા સેન્ટ્રલ) થી લઈને ગ્રામીણ પિક-અપ સ્ટોપ વચ્ચેની દરેક બસ શોધી શકો છો:</p>
+  <ol class="reveal">
+    <li><b>શરૂઆત અને ગંતવ્ય સ્ટેશન પસંદ કરો:</b> ST Tracker ખોલી <i>રૂટ</i> ટેબ પર જાઓ અને જ્યાંથી બેસવાનું હોય અને જ્યાં જવું હોય તે બંને સ્ટેશન લખો.</li>
+    <li><b>નિયમિત સમયપત્રક અને લાઈવ ચાલતી બસ જુઓ:</b> દરેક ટ્રિપનો સત્તાવાર ઉપડવાનો સમય દેખાશે, અને જે બસ હાલમાં રસ્તા પર છે તેની બાજુમાં AIS-140 GPS નો લાઈવ લીલો કાઉન્ટડાઉન બેજ દેખાશે.</li>
+    <li><b>બસના પ્રકાર મુજબ ફિલ્ટર કરો:</b> એક્સપ્રેસ (3x2), ગુર્જરનગરી (2x2), નોન-એસી કે AC સ્લીપર અને વોલ્વો બસ અલગથી ફિલ્ટર કરો.</li>
+    <li><b>નકશા પર લાઈવ પહોંચવાનો સમય જુઓ:</b> કોઈપણ બસ પર ક્લિક કરી તેની ઝડપ, પસાર થયેલા સ્ટોપ અને તમારા સ્ટેન્ડ પર પહોંચવાનો અંદાજિત સમય (ETA) જુઓ.</li>
+  </ol>
+
+  <h2 class="reveal">ગુજરાત ST બસ સેવાના પ્રકારો અને ભાડાનો અંદાજ</h2>
+  <p class="reveal">GSRTC મુસાફરીની જરૂરિયાત અને બજેટ પ્રમાણે નીચેના વર્ગોમાં બસ સેવા ચલાવે છે:</p>
+  <ul class="reveal">
+    <li><b>લોકલ / ઓર્ડિનરી:</b> ગ્રામીણ વિસ્તારો અને દરેક નાના સ્ટોપ પર ઊભી રહે છે. અંદાજિત ભાડું ~₹0.80 પ્રતિ કિલોમીટર છે.</li>
+    <li><b>એક્સપ્રેસ (3x2 બેઠક):</b> તાલુકા મથકો અને મુખ્ય જંક્શનો પર ઊભી રહેતી ઝડપી સેવા. અંદાજિત ભાડું ~₹0.95/કિમી છે.</li>
+    <li><b>ગુર્જરનગરી (2x2 પુશબેક):</b> ઓછા સ્ટોપ સાથે લાંબા અંતરની આરામદાયક મુસાફરી માટે લોકપ્રિય સેવા (~₹1.05/કિમી).</li>
+    <li><b>નોન-AC અને AC સ્લીપર / વોલ્વો:</b> સૌરાષ્ટ્ર, કચ્છ, દક્ષિણ ગુજરાત અને આંતરરાજ્ય રાત્રિ મુસાફરી માટે બર્થ અને એસી કોચ (~₹1.25 થી ₹1.60/કિમી).</li>
+  </ul>
+
+  <h2 class="reveal">ગુજરાતના મુખ્ય ST બસ રૂટ સમયપત્રક</h2>
+  <p class="reveal">નીચેના મુખ્ય શહેરો વચ્ચે ઉપડતી બસો, પ્રથમ-છેલ્લી બસનો સમય અને લાઈવ ટ્રેકિંગની વિગતો તપાસો:</p>
+  <ul class="reveal">
+    <li><a href="/ahmedabad-gandhidham-bus">અમદાવાદ ↔ ગાંધીધામ ST બસ ટાઈમ ટેબલ</a></li>
+    <li><a href="/bhuj-gandhidham-bus">ભુજ ↔ ગાંધીધામ ST બસ ટાઈમ ટેબલ</a></li>
+    <li><a href="/rajkot-gandhidham-bus">રાજકોટ ↔ ગાંધીધામ ST બસ ટાઈમ ટેબલ</a></li>
+    <li><a href="/ahmedabad-himatnagar-bus">અમદાવાદ ↔ હિંમતનગર ST બસ ટાઈમ ટેબલ</a></li>
+    <li><a href="/gandhinagar-mehsana-bus">ગાંધીનગર ↔ મહેસાણા ST બસ ટાઈમ ટેબલ</a></li>
+    <li><a href="/ahmedabad-patan-bus">અમદાવાદ ↔ પાટણ ST બસ ટાઈમ ટેબલ</a></li>
+    <li><a href="/ahmedabad-palitana-bus">અમદાવાદ ↔ પાલીતાણા ST બસ ટાઈમ ટેબલ</a></li>
+    <li><a href="/bhavnagar-palitana-bus">ભાવનગર ↔ પાલીતાણા ST બસ ટાઈમ ટેબલ</a></li>
+    <li><a href="/ahmedabad-dakor-bus">અમદાવાદ ↔ ડાકોર ST બસ ટાઈમ ટેબલ</a></li>
+    <li><a href="/surat-valsad-bus">સુરત ↔ વલસાડ ST બસ ટાઈમ ટેબલ</a></li>
+    <li><a href="/porbandar-dwarka-bus">પોરબંદર ↔ દ્વારકા ST બસ ટાઈમ ટેબલ</a></li>
+    <li><a href="/junagadh-sasangir-bus">જુનાગઢ ↔ સાસણ ગીર ST બસ ટાઈમ ટેબલ</a></li>
+    <li><a href="/surat-mumbai-bus">સુરત ↔ મુંબઈ બોરીવલી ST બસ ટાઈમ ટેબલ</a></li>
+    <li><a href="/ahmedabad-udaipur-bus">અમદાવાદ ↔ ઉદેપુર ST બસ ટાઈમ ટેબલ</a></li>
+    <li><a href="/rajkot-veraval-bus">રાજકોટ ↔ વેરાવળ ST બસ ટાઈમ ટેબલ</a></li>
+    <li><a href="/bhuj-mandvi-bus">ભુજ ↔ માંડવી ST બસ ટાઈમ ટેબલ</a></li>
+  </ul>
+`;
+
+const faq = [
+  {
+    q: 'ઓનલાઇન ગુજરાત ST બસ ટાઈમ ટેબલ કેવી રીતે તપાસવું?',
+    a: 'ST Tracker પર તમારું પ્રારંભિક અને ગંતવ્ય સ્ટેશન પસંદ કરવાથી તે રૂટ પરની તમામ એક્સપ્રેસ, ગુર્જરનગરી અને સ્લીપર બસોનો સમય તેમજ લાઈવ GPS પહોંચવાનો સમય દેખાય છે.',
+  },
+  {
+    q: 'ગુજરાતમાં સવારની પ્રથમ અને રાત્રિની છેલ્લી GSRTC બસ ક્યારે ઉપડે છે?',
+    a: 'મોટાભાગના મુખ્ય આંતર-શહેર રૂટ પર સવારની પ્રથમ બસ 04:30 થી 05:30 વચ્ચે ઉપડે છે. અમદાવાદ–વડોદરા, અમદાવાદ–રાજકોટ અને સુરત–વડોદરા જેવા રૂટ પર રાત્રે મોડે સુધી અને 24 કલાક બસ સેવા મળે છે.',
+  },
+  {
+    q: 'શું ગામડાંના નાના બસ સ્ટોપ વચ્ચેનું ટાઈમ ટેબલ પણ મળી શકે છે?',
+    a: 'હા. ST Tracker ગુજરાતના તમામ 19,026 સત્તાવાર GSRTC સ્ટેશનો અને ગ્રામીણ સ્ટોપને આવરી લે છે, જેથી તમે નાના સ્ટેશનથી પણ બસ સમય જાણી શકો.',
+  },
+  {
+    q: 'શું ટાઈમ ટેબલમાં બસ મોડી પડી હોય તો તેનો લાઈવ સમય દેખાય છે?',
+    a: 'હા, ટાઈમ ટેબલમાં નિર્ધારિત સમયની સાથે રસ્તા પર ચાલતી બસના AIS-140 GPS પરથી ખરેખરો વિલંબ (Delay Minutes) પણ બતાવવામાં આવે છે.',
+  },
+  {
+    q: 'ગુજરાત ST બસનું ટિકિટ ભાડું અને ઓનલાઇન બુકિંગ ક્યાંથી જોવું?',
+    a: 'તમે અમારી ભાડા પત્રક માર્ગદર્શિકા પર કિમી દીઠ અંદાજિત દર જોઈ શકો છો અને એડવાન્સ ટિકિટ GSRTC પોર્ટલ અથવા redBus પર બુક કરી શકો છો.',
+  },
+];
+
+const related = [
+  { href: '/gu/gsrtc-online-booking-pnr-tracking', label: 'PNR અને ટિકિટ નંબરથી બસ ટ્રેકિંગ' },
+  { href: '/gu/gsrtc-bus-stand-helpline-numbers', label: 'ગુજરાતના 26 ST ડેપોના હેલ્પલાઇન ફોન નંબર' },
+  { href: '/gsrtc-bus-fare-ticket-price', label: 'GSRTC બસ ભાડા પત્રક અને ટિકિટ દર (English)' },
+  { href: '/gsrtc-tracker', label: 'GSRTC Tracker — કેવી રીતે વાપરવું (English)' },
+];
+---
+
+<ContentPage
+  slug="gsrtc-bus-timetable"
+  lang="gu"
+  hasTranslation={true}
+  eyebrow="સમયપત્રક માર્ગદર્શિકા"
+  title={title}
+  description={description}
+  crumbLabel="GSRTC બસ ટાઈમ ટેબલ"
+  h1="ગુજરાત ST બસ ટાઈમ ટેબલ અને દૈનિક સમયપત્રક (2026)"
+  lede="ગુજરાત એસટી બસનો સમય શોધી રહ્યા છો? તમામ 19,026 સ્ટેશનો વચ્ચે ઉપડતી એક્સપ્રેસ, ગુર્જરનગરી અને સ્લીપર બસોનો સમય, પ્રથમ-છેલ્લી બસ અને લાઈવ લોકેશન જુઓ."
+  body={body}
+  faq={faq}
+  related={related}
+/>

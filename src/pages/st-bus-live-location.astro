@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import AdSlot from '../components/AdSlot.astro';
 import { DATE_PUBLISHED, DATE_MODIFIED } from '../data/site-dates.mjs';
 
 /**
@@ -161,10 +162,7 @@ const jsonLd = [
   </form>
 </section>
 
-<section class="wrap ad-slot-wrap" aria-label="Advertisement">
-  <p class="ad-label">Advertisement</p>
-  <ins class="adsbygoogle ad-slot" style="display:block" data-ad-client="ca-pub-7164999486301748" data-ad-slot="8460038937" data-ad-format="auto" data-full-width-responsive="true"></ins>
-</section>
+<AdSlot slot="5213571252" label="Sponsored advertisement" />
 
 <section class="wrap section narrow">
   <h2 class="reveal">By number plate</h2>
@@ -203,10 +201,7 @@ const jsonLd = [
   <p class="reveal">Once the map is open, pick the stop you're waiting at and turn on an arrival alert. Your phone tells you when the bus is close, so you can stay where you are until it's actually worth walking out.</p>
 </section>
 
-<section class="wrap ad-slot-wrap" aria-label="Advertisement">
-  <p class="ad-label">Advertisement</p>
-  <ins class="adsbygoogle ad-slot" style="display:block" data-ad-client="ca-pub-7164999486301748" data-ad-slot="8460038937" data-ad-format="auto" data-full-width-responsive="true"></ins>
-</section>
+<AdSlot slot="4042767848" label="Advertisement" lazy={true} />
 
 <section id="faq" class="band">
   <div class="wrap section narrow">

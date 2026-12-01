@@ -1,6 +1,7 @@
 ---
 import { useTranslations, type Locale } from '../i18n/ui';
 import { CITY } from '../data/pages.data.mjs';
+import AdSlot from './AdSlot.astro';
 
 interface Props { lang: Locale }
 
@@ -175,15 +176,7 @@ const cityName = (key: keyof typeof CITY) => (lang === 'gu' ? CITY[key].guj : CI
   </div>
 </section>
 
-<section class="wrap ad-slot-wrap" aria-label={t.adLabel}>
-  <p class="ad-label"><Fragment set:html={t.adLabel} /></p>
-  <ins class="adsbygoogle ad-slot"
-       style="display:block"
-       data-ad-client="ca-pub-7164999486301748"
-       data-ad-slot="2791501592"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-</section>
+<AdSlot slot="2791501592" label={t.adLabel} />
 
 <section id="about" class="wrap section narrow">
   <h2><Fragment set:html={t.aboutH} /></h2>
@@ -248,15 +241,7 @@ const cityName = (key: keyof typeof CITY) => (lang === 'gu' ? CITY[key].guj : CI
   </div>
 </section>
 
-<section class="wrap ad-slot-wrap" aria-label={t.adLabel}>
-  <p class="ad-label"><Fragment set:html={t.adLabel} /></p>
-  <ins class="adsbygoogle ad-slot"
-       style="display:block"
-       data-ad-client="ca-pub-7164999486301748"
-       data-ad-slot="6237686340"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-</section>
+<AdSlot slot="6237686340" label={t.adLabel} lazy={true} />
 
 <section id="screens" class="wrap section">
   <h2><Fragment set:html={t.screensH} /></h2>
@@ -346,15 +331,7 @@ const cityName = (key: keyof typeof CITY) => (lang === 'gu' ? CITY[key].guj : CI
   </ul>
 </section>
 
-<section class="wrap ad-slot-wrap" aria-label={t.adLabel}>
-  <p class="ad-label"><Fragment set:html={t.adLabel} /></p>
-  <ins class="adsbygoogle ad-slot"
-       style="display:block"
-       data-ad-client="ca-pub-7164999486301748"
-       data-ad-slot="4042767848"
-       data-ad-format="auto"
-       data-full-width-responsive="true"></ins>
-</section>
+<AdSlot slot="4042767848" label={t.adLabel} lazy={true} />
 
 <section id="guides" class="wrap section">
   <h2><Fragment set:html={t.guidesH} /></h2>
