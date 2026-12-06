@@ -15,7 +15,7 @@ const fs = require('node:fs');
 const { DatabaseSync } = require('node:sqlite');
 
 const DB_FILE = process.env.DB_FILE || `${process.env.HOME}/st-tracker/.data/st-tracker.db`;
-const MAX_AGE_DAYS = 21;
+const MAX_AGE_DAYS = Number(process.env.MAX_AGE_DAYS || 21);
 const TOP = Number(process.env.TOP) || 14;
 
 const origins = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));

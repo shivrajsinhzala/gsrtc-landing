@@ -20,7 +20,7 @@ const { DatabaseSync } = require('node:sqlite');
 const DB_FILE = process.env.DB_FILE || `${process.env.HOME}/st-tracker/.data/st-tracker.db`;
 const MAX_SNAPSHOTS = Number(process.env.MAX_SNAPSHOTS) || 40;
 // Older than this and a timing may well have been changed or withdrawn by GSRTC.
-const MAX_AGE_DAYS = 21;
+const MAX_AGE_DAYS = Number(process.env.MAX_AGE_DAYS || 21);
 // The tracker asks GSRTC for one page of 80 (proxy.mjs, `pageSize: 80`). A snapshot that came
 // back with exactly this many rows was probably cut short, which matters for the claims a page
 // can make about "every bus".

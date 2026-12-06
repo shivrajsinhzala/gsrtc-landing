@@ -591,10 +591,10 @@ const FEATURE_PAGES = [
     // "Portal Login"; from Oct 1 it fell to ~350 a day at position 6-7 while the rest of the site
     // held steady. "gsrtc e pass" is a portal-login search, and the title should say so.
     title: 'GSRTC e-Pass System: pass.gsrtc.in Portal Login & Apply',
-    description: 'Access GSRTC e-Pass System (pass.gsrtc.in): student & ITI 80% concession pass apply, renewal, document checklist, and live pass status check.',
+    description: 'Official pass.gsrtc.in login, student & ITI 80% concession apply, online renewal, pass print, document checklist & 2026 application status check.',
     crumbLabel: 'GSRTC e-pass & bus pass',
     h1: 'GSRTC bus pass & e-pass online: apply, renew & status check',
-    lede: 'Daily student, ITI, or office commuter? Apply for or renew your Gujarat ST bus pass on pass.gsrtc.in, track e-Pass application status, and track your daily bus live.',
+    lede: 'Student, ITI, or daily commuter? Log in to pass.gsrtc.in to apply or renew your Gujarat ST bus pass (up to 80% concession), track approval status in 2–4 days, and watch your daily bus live.',
     body: `
   <div class="utility-action-box google-anno-skip">
     <h3>Official GSRTC e-Pass Online Portals (pass.gsrtc.in)</h3>
@@ -682,12 +682,13 @@ const FEATURE_PAGES = [
       { q: 'How do I check my GSRTC e-pass application status?', a: 'Visit pass.gsrtc.in and navigate to the Track Application Status page. Enter your application reference ID or registered phone number to view whether your pass is under verification, approved, or ready for smart card collection at your local depot.' },
       { q: 'What is the student concession discount on a GSRTC bus pass?', a: 'GSRTC provides recognized school, ITI, and college students up to an 80% discount on ordinary passenger fare tariffs for travel between their residence stop and educational institution.' },
       { q: 'How many days does it take to approve a GSRTC bus pass?', a: 'Online verification is typically completed within 2 to 4 working days by the local depot passing clerk. You receive an SMS notification once approved.' },
-      { q: 'Can I track the daily bus on my pass route live?', a: 'Yes. On ST Tracker, enter your route station pair or the bus plate number to monitor real-time bus location, arrival countdowns, and delay alerts on a live map.' },
-      { q: 'How much concession do students get on GSRTC bus pass?', a: 'GSRTC students enrolled in recognized schools, colleges, or ITI institutions get up to 80% concession on ordinary bus fares through the ESCPS e-Pass system at pass.gsrtc.in.' },
+      { q: 'What documents are required for a new GSRTC e-Pass?', a: 'You need a passport-size photo, Aadhaar card or residence proof, and an official bonafide certificate stamped by your school, college, or ITI principal, along with your boarding and destination ST stops.' },
+      { q: 'How do I renew or print my GSRTC e-Pass on pass.gsrtc.in?', a: 'Log in at pass.gsrtc.in with your registered mobile number or pass ID, choose Pass Renewal, upload a fresh bonafide certificate for the new term, pay online, and print your receipt for depot collection.' },
       { q: 'How long is GSRTC bus pass valid?', a: 'GSRTC student bus passes are issued for one academic year and must be renewed at the start of each new academic year with fresh enrollment proof.' },
     ],
     related: [
       { href: '/gsrtc-concession-pass-rules', label: 'GSRTC concession pass rules and eligibility' },
+      { href: '/gsrtc-bus-stand-helpline-numbers', label: 'Find your local GSRTC depot helpline & enquiry number' },
       { href: '/gsrtc-bus-fare-ticket-price', label: 'Official GSRTC bus ticket price chart and fare calculator' },
       { href: '/gsrtc-bus-timetable', label: 'GSRTC bus timetable between any two stations' },
       { href: '/nearby-st-bus-stops', label: 'Find ST bus stops near you' },
@@ -696,11 +697,11 @@ const FEATURE_PAGES = [
   {
     slug: 'gsrtc-ticket-cancellation-refund',
     plateForm: false,
-    title: 'GSRTC Ticket Cancellation Charges 2026: Refund Rules & Slabs',
-    description: 'Official GSRTC ticket cancellation charges: 10% (>24 hrs), 20% (2–24 hrs), 50% (<2 hrs). Instant refund calculator, refund timeline & online cancellation steps.',
+    title: 'GSRTC Ticket Cancellation Charges 2026 & Refund Rules',
+    description: 'Official GSRTC cancellation charges: 10% before 24 hrs, 20% (2–24 hrs), 50% within 2 hrs. Calculate exact refund amount & follow online cancellation steps.',
     crumbLabel: 'GSRTC cancellation & refund',
     h1: 'GSRTC ticket cancellation charges and refund rules',
-    lede: 'Plans changed? Here is the official GSRTC cancellation charge schedule, deduction slabs, refund calculator, and how to track alternative buses.',
+    lede: 'Plans changed? Check exact GSRTC cancellation deduction slabs (10% / 20% / 50%), calculate your refund before cancelling, and track replacement buses live.',
     body: `
   <div class="utility-action-box google-anno-skip">
     <h3>Official GSRTC Ticket Cancellation &amp; Refund Portal</h3>
@@ -1927,11 +1928,12 @@ function hubPageParts(city, hub, depotPhone) {
     return slug ? `/${slug}` : null;
   };
   const tts = d.map((x) => x.tt);
+  const extraRoutes = d.length > 4 ? ` & ${d.length - 3} more routes` : d.length === 4 ? ' & 1 more route' : '';
   return {
     title: fitLen(60, `${city.name} Bus Stand Time Table, Enquiry No. & ST Bus Tracker`, `${city.name} Bus Stand Time Table & ST Bus Tracker`, `${city.name} Bus Stand Time Table`),
     description: fitLen(160,
-      `${city.name} bus stand time table: GSRTC buses to ${topText} and ${d.length - 3} more places, from ${clock12(firsts[0])}. Enquiry ${phone}. Live ST tracker.`,
-      `${city.name} bus stand time table: GSRTC buses to ${topText} and more. Enquiry ${phone}. Live ST tracker.`,
+      `${city.name} bus stand time table: GSRTC buses to ${topText}${extraRoutes}, from ${clock12(firsts[0])}. Depot enquiry ${phone}. Live ST tracker.`,
+      `${city.name} bus stand time table: GSRTC buses to ${topText}, from ${clock12(firsts[0])}. Enquiry ${phone}. Live tracker.`,
       `${city.name} bus stand time table: GSRTC buses to ${topText} and more.`),
     h1: `${city.name} bus stand time table & ST bus tracker`,
     lede: `GSRTC departures from ${city.name} to the ${d.length} places riders search for most, ${busiest[0].tt.services.length} of them to ${busiest[0].name} alone. Updated ${latestOf(...tts)}, with live tracking for any bus on the way.`,
@@ -1994,6 +1996,7 @@ const CITY_PAGES = Object.entries(CITY_ROUTES).map(([key, destinations]) => {
     related: [
       { href: '/gsrtc-bus-timetable', label: 'GSRTC bus timetable between any two stations' },
       { href: '/gsrtc-bus-stand-helpline-numbers', label: 'All Gujarat GSRTC bus stand enquiry numbers' },
+      { href: '/gsrtc-online-booking-pnr-tracking', label: 'Track GSRTC ticket by PNR number' },
       { href: '/nearby-st-bus-stops', label: 'Find ST bus stops near you' },
     ],
     faq: [
