@@ -1036,7 +1036,10 @@ const FEATURE_PAGES = [
   <p class="reveal">Every GSRTC electric coach is equipped with air conditioning, USB charging ports at every row, CCTV surveillance, emergency SOS buttons, and digital Passenger Information System (PIS) display screens announcing upcoming stops.</p>
 
   <h2 class="reveal">Track electric buses in real time</h2>
-  <p class="reveal">Every electric bus is integrated with live GPS telemetry. Search your route on <a href="${APP}">ST Tracker</a> to view active electric services, see countdowns to arrival, and watch the bus move along the route live on the map.</p>`,
+  <p class="reveal">Every electric bus is integrated with live GPS telemetry. Search your route on <a href="${APP}">ST Tracker</a> to view active electric services, see countdowns to arrival, and watch the bus move along the route live on the map.</p>
+
+  <h2 class="reveal">EV highway charging &amp; trip cost reference</h2>
+  <p class="reveal">Driving an electric car instead of taking a GSRTC e-bus? Check Level 2 and DC fast-charger station specs, charging time estimates, and per-session costs on <a href="https://ev.shivrajsinh.in/guides/ev-road-trip-cost-calculator/" target="_blank" rel="noopener">ChargePulse EV Charging Directory</a>.</p>`,
     faq: [
       { q: 'Does GSRTC operate electric buses between cities in Gujarat?', a: 'Yes, GSRTC operates air-conditioned zero-emission electric buses on high-density intercity routes including Ahmedabad–Gandhinagar, Ahmedabad–Vadodara, and Rajkot–Morbi.' },
       { q: 'How do I know if an upcoming bus is an electric bus?', a: 'On ST Tracker, search between your origin and destination stations; electric departures are flagged with AC / Electric service markers.' },
