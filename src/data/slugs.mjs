@@ -8,8 +8,6 @@
  */
 export const HAND_WRITTEN_SLUGS = [
   'gsrtc-tracker',
-  'gsrtc-live-bus-tracking',
   'st-bus-live-location',
-  'st-bus-tracking',
   'privacy',
 ];

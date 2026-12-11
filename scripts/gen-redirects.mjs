@@ -17,6 +17,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PAGES } from '../src/data/pages.data.mjs';
 import { HAND_WRITTEN_SLUGS } from '../src/data/slugs.mjs';
+import { MERGED } from '../src/data/merged.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.join(ROOT, 'public', '_redirects');
@@ -50,6 +51,9 @@ const lines = [
   '',
   '# Content pages: <slug>.html -> /<slug>',
   ...slugs.map((slug) => `/${slug}.html    /${slug}    301`),
+  '',
+  '# Merged pages (src/data/merged.mjs): old URL and its .html spelling -> the page that absorbed it',
+  ...MERGED.flatMap(({ from, to }) => [`/${from}    ${to}    301`, `/${from}.html    ${to}    301`]),
   '',
 ];
 

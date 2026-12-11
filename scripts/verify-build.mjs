@@ -49,6 +49,9 @@ const builtPaths = new Set();
 
 const fileFor = (p) => path.join(DIST, p === '/' ? 'index.html' : `${p}.html`);
 
+const { MERGED } = await import('../src/data/merged.mjs');
+const mergedTo = new Map(MERGED.map((m) => [m.from, m.to]));
+
 if (fs.existsSync(LEGACY_SITEMAP)) {
   const legacyUrls = [...fs.readFileSync(LEGACY_SITEMAP, 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)]
     .map((m) => new URL(m[1]).pathname);
@@ -57,6 +60,10 @@ if (fs.existsSync(LEGACY_SITEMAP)) {
   for (const url of legacyUrls) {
     if (url === '/') { if (!builtPaths.has('/')) missing.push(url); continue; }
     const slug = url.replace(/^\//, '').replace(/\.html$/, '');
+    if (mergedTo.has(slug)) {
+      if (!redirectFrom.has(url) || !builtPaths.has(mergedTo.get(slug))) missing.push(`${url} (merged, but no 301 to a built ${mergedTo.get(slug)})`);
+      continue;
+    }
     const isBuilt = builtPaths.has(`/${slug}`);
     const isRedirected = redirectFrom.has(url);
     if (!isBuilt) missing.push(`${url} (no page at /${slug})`);

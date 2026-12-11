@@ -130,7 +130,7 @@ const cityName = (key: keyof typeof CITY) => (lang === 'gu' ? CITY[key].guj : CI
       <div class="card-icon">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
       </div>
-      <h3><a href={href('gsrtc-live-bus-tracking')}>{lang === 'gu' ? 'લાઈવ બસ ટ્રેકિંગ' : 'Live Bus GPS Tracking'}</a></h3>
+      <h3><a href="https://tracker.shivrajsinh.in">{lang === 'gu' ? 'લાઈવ બસ ટ્રેકિંગ' : 'Live Bus GPS Tracking'}</a></h3>
       <p>{lang === 'gu' ? 'બસ નંબર પ્લેટથી દર 20 સેકન્ડે અપડેટ થતા GPS લોકેશન, સ્પીડ અને આગામી સ્ટોપનું લાઈવ કાઉન્ટડાઉન જુઓ.' : 'Watch any Gujarat ST bus move live on a road map with AIS-140 GPS telematics refreshed every 20 seconds.'}</p>
     </article>
 
@@ -342,14 +342,6 @@ const cityName = (key: keyof typeof CITY) => (lang === 'gu' ? CITY[key].guj : CI
       <p><Fragment set:html={t.g1P} /></p>
     </article>
     <article class="card reveal">
-      <h3><a href={href('gsrtc-live-bus-tracking')}><Fragment set:html={t.g2H} /></a></h3>
-      <p><Fragment set:html={t.g2P} /></p>
-    </article>
-    <article class="card reveal">
-      <h3><a href={href('st-bus-tracking')}><Fragment set:html={t.g3H} /></a></h3>
-      <p><Fragment set:html={t.g3P} /></p>
-    </article>
-    <article class="card reveal">
       <h3><a href={href('st-bus-live-location')}><Fragment set:html={t.g4H} /></a></h3>
       <p><Fragment set:html={t.g4P} /></p>
     </article>
@@ -360,7 +352,6 @@ const cityName = (key: keyof typeof CITY) => (lang === 'gu' ? CITY[key].guj : CI
     <li><a href={href('gsrtc-bus-timetable')}><Fragment set:html={t.guideChipTimetable} /></a></li>
     <li><a href={href('gsrtc-online-booking-pnr-tracking')}><Fragment set:html={t.guideChipPnr} /></a></li>
     <li><a href={href('gsrtc-volvo-sleeper-ac-bus-tracking')}><Fragment set:html={t.guideChipVolvo} /></a></li>
-    <li><a href={href('gsrtc-bus-arrival-alerts')}><Fragment set:html={t.guideChipAlerts} /></a></li>
     <li><a href={href('gsrtc-bus-delay-status')}><Fragment set:html={t.guideChipDelay} /></a></li>
     <li><a href={href('st-bus-crowd-status')}><Fragment set:html={t.guideChipCrowd} /></a></li>
     <li><a href={href('nearby-st-bus-stops')}><Fragment set:html={t.guideChipNearby} /></a></li>
@@ -374,7 +365,6 @@ const cityName = (key: keyof typeof CITY) => (lang === 'gu' ? CITY[key].guj : CI
     <li><a href={href('gsrtc-luggage-rules-rates')}><Fragment set:html={t.guideChipLuggage} /></a></li>
     <li><a href={href('gsrtc-night-bus-tracking')}><Fragment set:html={t.guideChipNight} /></a></li>
     <li><a href={href('gsrtc-bus-fleet')}><Fragment set:html={t.guideChipFleet} /></a></li>
-    <li><a href={href('gsrtc-tracking-app')}><Fragment set:html={t.guideChipApp} /></a></li>
   </ul>
 
   <p class="sub" style="margin:2rem 0 .8rem"><Fragment set:html={t.cityGuidesLabel} /></p>

@@ -22,8 +22,6 @@ const now = new Date().toUTCString();
 
 const HAND_WRITTEN = [
   { slug: 'gsrtc-tracker', title: 'GSRTC Tracker — Track Any Gujarat ST Bus Live', description: 'What a GSRTC tracker does, and how ST Tracker compares to the official app and third-party alternatives.' },
-  { slug: 'gsrtc-live-bus-tracking', title: 'How GSRTC Live Bus Tracking Works', description: 'Where the GPS position comes from, how fresh it is, and why a bus sometimes cannot be found.' },
-  { slug: 'st-bus-tracking', title: 'ST Bus Tracking in Gujarat — Every Way to Find Your Bus', description: 'Every way people currently find their ST bus, and where a live tracker saves time over each.' },
   { slug: 'st-bus-live-location', title: "Find Your ST Bus's Live Location, Step by Step", description: 'A short walkthrough, plus what to do when the location does not show up.' },
 ];
 

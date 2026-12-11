@@ -131,7 +131,6 @@ const FEATURE_PAGES = [
       { q: 'Does it matter if I type the plate with or without dashes?', a: 'No. ST Tracker normalises spacing and dashes automatically before searching, so GJ18ZT1028 and GJ-18-ZT-1028 both work.' },
     ],
     related: [
-      { href: '/gsrtc-live-bus-tracking', label: 'How GSRTC live bus tracking works' },
       { href: '/gsrtc-bus-timetable', label: 'GSRTC bus timetable between any two stations' },
     ],
   },
@@ -211,8 +210,6 @@ const FEATURE_PAGES = [
       { q: 'Can I see how late a service usually runs, not just today?', a: 'Yes, once enough days of real arrivals have been recorded for that specific service.' },
     ],
     related: [
-      { href: '/gsrtc-live-bus-tracking', label: 'How GSRTC live bus tracking works' },
-      { href: '/gsrtc-bus-arrival-alerts', label: 'Get an alert before your GSRTC bus arrives' },
     ],
   },
   {
@@ -239,37 +236,6 @@ const FEATURE_PAGES = [
     related: [
       { href: '/gsrtc-bus-timetable', label: 'GSRTC bus timetable between any two stations' },
       { href: '/gsrtc-bus-delay-status', label: 'Is my GSRTC bus running late?' },
-    ],
-  },
-  {
-    slug: 'gsrtc-bus-arrival-alerts',
-    title: 'GSRTC Bus Arrival Alerts — Live Tracking | ST Tracker',
-    description: 'How to set an arrival alert for your GSRTC bus so your phone tells you when it is close, instead of watching the map the whole time.',
-    crumbLabel: 'GSRTC bus arrival alerts',
-    h1: 'Get an alert before your GSRTC bus arrives',
-    lede: 'Pick the stop you’re waiting at, and your phone tells you when the bus is close — no need to keep the map open.',
-    body: `
-  <h2 class="reveal">Setting one up</h2>
-  <ol class="reveal">
-    <li>Open a bus's live map, or a route's departure list.</li>
-    <li>Pick the stop you're waiting at from the route schedule.</li>
-    <li>Turn on the arrival alert. Your browser or phone will ask permission to send notifications the first time.</li>
-  </ol>
-  <p class="reveal">The alert fires shortly before the bus reaches that stop, based on its live GPS position fix — not on the static schedule. It works seamlessly whether the bus is running early, exactly on time, or delayed by traffic.</p>
-
-  <h2 class="reveal">Battery-friendly background monitoring</h2>
-  <p class="reveal">ST Tracker uses lightweight Web Push notifications designed to conserve mobile battery life. You don't need to keep your screen awake or watch the live map continuously — lock your phone, step inside a waiting room or tea stall, and your device rings when your bus is 5 to 10 minutes away.</p>
-
-  <h2 class="reveal">On iPhone and iPad</h2>
-  <p class="reveal">Safari on iOS delivers web notifications once the site is added to your home screen. Open <a href="${APP}">tracker.shivrajsinh.in</a> in Safari, tap the Share icon, select <b>Add to Home Screen</b>, and enable alerts from the installed icon.</p>`,
-    faq: [
-      { q: 'Do arrival alerts need an account?', a: 'No. There is no account anywhere in the app — the alert is tied to your browser’s notification permission, not an identity.' },
-      { q: 'Why aren’t I getting alerts on iPhone?', a: 'iOS only allows web notifications for a site added to the home screen. Open the app in Safari, tap Share, then Add to Home Screen, and set the alert again from there.' },
-      { q: 'Is the alert based on the schedule or the live position?', a: 'The live position, so it still fires at the right time whether the bus is early, on time, or late.' },
-    ],
-    related: [
-      { href: '/gsrtc-bus-delay-status', label: 'Is my GSRTC bus running late?' },
-      { href: '/st-bus-live-location', label: 'Find your ST bus’s live location, step by step' },
     ],
   },
   {
@@ -381,32 +347,6 @@ const FEATURE_PAGES = [
       { href: '/gsrtc-bus-pass-online', label: 'GSRTC e-Pass login, student pass apply & status' },
       { href: '/gsrtc-bus-stand-helpline-numbers', label: 'All 26 Gujarat ST bus stand enquiry phone numbers' },
       { href: '/gsrtc-tracker', label: 'GSRTC tracker — what it is and how it compares' },
-    ],
-  },
-  {
-    slug: 'gsrtc-tracking-app',
-    title: 'GSRTC Live Tracking App — Which to Use | ST Tracker',
-    description: 'Whether GSRTC has a live tracking app, how it differs from the official booking app, and why ST Tracker needs no install to try.',
-    crumbLabel: 'GSRTC tracking app',
-    h1: 'Is there a GSRTC live tracking app?',
-    lede: 'A few different things all get called "the GSRTC app." Here’s what each one is actually for.',
-    body: `
-  <h2 class="reveal">The official GSRTC app</h2>
-  <p class="reveal">GSRTC's own app, available on Google Play and Apple App Store, is the authoritative place for booking tickets, reserving seats, and checking official PNR status. That side of transit operations isn't something ST Tracker replaces.</p>
-
-  <h2 class="reveal">ST Tracker: live tracking, zero install</h2>
-  <p class="reveal">ST Tracker is an independent, community-focused tool dedicated to one critical job: showing exactly where a Gujarat ST bus is right now, fast. It's a lightweight Progressive Web App (PWA), not a bloated store download — open <a href="${APP}">tracker.shivrajsinh.in</a> in any mobile browser and it works instantaneously on Android, iPhone, or laptop without creating accounts or entering personal data.</p>
-
-  <h2 class="reveal">Benefits of a modern browser-based tracker</h2>
-  <p class="reveal">Unlike heavy native apps that consume hundreds of megabytes of phone storage, request intrusive permissions, and run background services that drain battery life, ST Tracker loads in under a second, consumes negligible data, and updates live telemetry via secure AIS-140 GPS streams. Add it to your home screen for full-screen convenience.</p>`,
-    faq: [
-      { q: 'Do I need to install anything to track a GSRTC bus?', a: 'No. ST Tracker runs at tracker.shivrajsinh.in in any browser. Installing to your home screen is optional.' },
-      { q: 'Is ST Tracker the official GSRTC app?', a: 'No — it’s an independent tool built for the specific job of live tracking. Ticket booking and PNR status stay with the official app.' },
-      { q: 'Does ST Tracker work on iPhone?', a: 'Yes, in Safari. Add it to the home screen via Share → Add to Home Screen for arrival notifications.' },
-    ],
-    related: [
-      { href: '/gsrtc-tracker', label: 'GSRTC tracker — what it is and how it compares' },
-      { href: '/gsrtc-live-bus-tracking', label: 'How GSRTC live bus tracking works' },
     ],
   },
   {
@@ -907,7 +847,6 @@ const FEATURE_PAGES = [
     ],
     related: [
       { href: '/gsrtc-volvo-sleeper-ac-bus-tracking', label: 'GSRTC Volvo, AC & Sleeper bus live tracking' },
-      { href: '/gsrtc-bus-arrival-alerts', label: 'Get an alert before your GSRTC bus arrives' },
       { href: '/gsrtc-bus-delay-status', label: 'Is my GSRTC bus running late?' },
     ],
   },

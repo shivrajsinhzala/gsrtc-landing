@@ -33,7 +33,6 @@
 - [Surat to Rajkot ST Bus](https://gsrtc.shivrajsinh.in/surat-rajkot-bus): 420 km diamond-ceramic intercity connection.
 
 ## Guides & Commuter Documentation
-- [How GSRTC Live Tracking Works](https://gsrtc.shivrajsinh.in/gsrtc-live-bus-tracking): Telematics, AIS-140 GPS data pipeline, and trip lifecycle.
 - [GSRTC Bus Number Plate Format](https://gsrtc.shivrajsinh.in/gsrtc-bus-number-plate-format): Structure of Gujarat RTO prefixes (GJ-01 to GJ-38) and registration logic.
 - [GSRTC Bus Fleet Scale](https://gsrtc.shivrajsinh.in/gsrtc-bus-fleet): Fleet breakdown (8,554 buses), division network, and depot allocation.
 - [GSRTC Bus Stand Helplines](https://gsrtc.shivrajsinh.in/gsrtc-bus-stand-helpline-numbers): Central 24x7 helpline (1800 233 6666) and division depot control room contacts.
