@@ -1,0 +1,20 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+import { POSTS, formatDate, readMinutes } from '../../data/posts.mjs';
+
+/** The blog hub: every published post, newest first. */
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const body = POSTS.length
+  ? `<ul class="blog-list" style="list-style:none;padding:0">${POSTS.map((p) => `<li style="padding:1rem 0;border-bottom:1px solid rgba(127,127,127,.25)"><a href="/blog/${p.slug}"><strong>${esc(p.h1 || p.title)}</strong></a><br><span style="font-size:.9rem;opacity:.75">${formatDate(p.published)} · ${readMinutes(p)} min read</span><br>${esc(p.description)}</li>`).join('')}</ul>`
+  : '<p>New posts are on the way.</p>';
+---
+<ContentPage
+  slug="blog"
+  title="GSRTC Blog: Bus Travel Tips, Routes & Tracking Guides"
+  description="Practical guides for travelling on GSRTC buses in Gujarat: routes, depots, bookings, fares, festival travel and how to track your ST bus live."
+  eyebrow="Blog"
+  h1="GSRTC blog"
+  lede="Practical, regularly updated guides for anyone who rides GSRTC buses: routes and depots, booking and fares, festival travel and live tracking."
+  body={body}
+  crumbLabel="Blog"
+/>

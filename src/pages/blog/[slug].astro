@@ -1,0 +1,33 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+import { POSTS, formatDate, readMinutes } from '../../data/posts.mjs';
+
+/** One blog post (src/data/posts/<slug>.json) in the same shell as every guide page. */
+export function getStaticPaths() {
+  return POSTS.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const meta = `<p class="post-meta" style="font-size:.9rem;opacity:.75;margin:0 0 1.2rem">Published ${formatDate(post.published)}${post.modified && post.modified !== post.published ? ` · Updated ${formatDate(post.modified)}` : ''} · ${readMinutes(post)} min read</p>`;
+const sources = post.sources?.length
+  ? `<h2>Sources</h2><ul>${post.sources.map((s) => `<li><a href="${esc(s.url)}" rel="nofollow noopener" target="_blank">${esc(s.label)}</a></li>`).join('')}</ul>`
+  : '';
+const more = POSTS.filter((p) => p.slug !== post.slug).slice(0, 4);
+const related = [
+  ...(post.related || []),
+  ...more.map((p) => ({ href: `/blog/${p.slug}`, label: p.h1 || p.title })),
+  { href: '/blog', label: 'All GSRTC blog posts' },
+];
+---
+<ContentPage
+  slug={`blog/${post.slug}`}
+  title={post.title}
+  description={post.description}
+  eyebrow={post.category || 'GSRTC blog'}
+  h1={post.h1 || post.title}
+  lede={post.lede}
+  body={meta + post.body + sources}
+  related={related}
+  faq={post.faq || []}
+  crumbLabel={post.crumbLabel || 'Blog'}
+/>
