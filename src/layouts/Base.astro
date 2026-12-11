@@ -63,7 +63,19 @@ const guAbs = `${SITE}${guRel}`;
     throws "Only one 'enable_page_level_ads' allowed per page" against this script tag, which
     initialises page-level ads itself — verified in the browser, it is an error and a no-op.
     The only real control is AdSense → Ads → By site → per-format toggles. */}
-<script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${AD_CLIENT}`} crossorigin="anonymous"></script>
+<script is:inline>
+  // AdSense loads only on the production host: no ad requests from localhost, dev hosts,
+  // *.pages.dev previews, translate proxies or the server IP (invalid-traffic risk, wasted impressions).
+  (function () {
+    var h = location.hostname;
+    if (!(h === 'gsrtc.shivrajsinh.in')) return;
+    var s = document.createElement('script');
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7164999486301748';
+    document.head.appendChild(s);
+  })();
+</script>
 
 <link rel="canonical" href={canonical} />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
