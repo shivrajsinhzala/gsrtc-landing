@@ -30,3 +30,10 @@ export function readMinutes(post) {
 export function formatDate(iso) {
   return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
+
+/** Post HTML ready to render: every table sits in its own horizontal scroll box, so a wide table
+ * never widens the page on a phone, plus a few table styles every site's prose can share. */
+export function postHtml(html) {
+  const css = '<style>.post-table{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1rem 0 1.5rem;max-width:100%}.post-table table{border-collapse:collapse;width:100%;min-width:480px;font-size:.95em}.post-table th,.post-table td{padding:.55rem .6rem;border-bottom:1px solid rgba(127,127,127,.28);text-align:left;vertical-align:top}.post-table th{font-weight:700}</style>';
+  return css + String(html || '').replace(/<table/g, '<div class="post-table"><table').replace(/<\/table>/g, '</table></div>');
+}

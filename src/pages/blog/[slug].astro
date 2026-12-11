@@ -1,6 +1,6 @@
 ---
 import ContentPage from '../../layouts/ContentPage.astro';
-import { POSTS, formatDate, readMinutes } from '../../data/posts.mjs';
+import { POSTS, formatDate, readMinutes, postHtml } from '../../data/posts.mjs';
 
 /** One blog post (src/data/posts/<slug>.json) in the same shell as every guide page. */
 export function getStaticPaths() {
@@ -26,7 +26,7 @@ const related = [
   eyebrow={post.category || 'GSRTC blog'}
   h1={post.h1 || post.title}
   lede={post.lede}
-  body={meta + post.body + sources}
+  body={meta + postHtml(post.body) + sources}
   related={related}
   faq={post.faq || []}
   crumbLabel={post.crumbLabel || 'Blog'}
