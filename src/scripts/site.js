@@ -276,26 +276,21 @@ function queueSlotPush(slot) {
    */
   const SIZE_ATTEMPTS = 360;
 
-  const pushInOrder = (attemptsLeft) => {
-    const all = [...document.querySelectorAll('ins.adsbygoogle')];
-    const next = all.find((n) => !n.getAttribute('data-adsbygoogle-status'));
-
-    if (next !== slot) {
-      if (attemptsLeft > 0) requestAnimationFrame(() => pushInOrder(attemptsLeft - 1));
-      return;
-    }
+  const pushSlot = (attemptsLeft) => {
+    if (slot.dataset.pushed === '1' || slot.getAttribute('data-adsbygoogle-status')) return;
 
     if (slot.getBoundingClientRect().width <= 0) {
-      if (attemptsLeft > 0) requestAnimationFrame(() => pushInOrder(attemptsLeft - 1));
+      if (attemptsLeft > 0) requestAnimationFrame(() => pushSlot(attemptsLeft - 1));
       return;
     }
 
+    slot.dataset.pushed = '1';
     try {
       (window.adsbygoogle = window.adsbygoogle || []).push({});
     } catch {}
   };
 
-  requestAnimationFrame(() => requestAnimationFrame(() => pushInOrder(SIZE_ATTEMPTS)));
+  requestAnimationFrame(() => requestAnimationFrame(() => pushSlot(SIZE_ATTEMPTS)));
 }
 
 function mountLazyAd(wrap) {
@@ -341,7 +336,7 @@ function initAds() {
       io.unobserve(entry.target);
       mountLazyAd(entry.target);
     });
-  }, { rootMargin: '800px 0px' });
+  }, { rootMargin: '300px 0px' });
 
   lazyWraps.forEach((wrap) => io.observe(wrap));
 }

@@ -55,12 +55,12 @@ const hasTranslation = hasTranslationProp ?? TRANSLATED_SLUGS.has(slug);
  * Distinct slot IDs per placement + lazy mounting below the fold:
  * reusing one slot ID (`5213571252`) across 3 slots caused AdSense to drop duplicate
  * requests (~27% coverage). Top loads immediately with `2791501592`, mid-content lazy-loads
- * `5213571252`, and bottom lazy-loads `1274326246` only when scrolled into view.
+ * `5213571252`, and bottom lazy-loads `4042767848` only when scrolled into view.
  */
 const AD_SLOTS = {
   top: '2791501592',
   inContent: '5213571252',
-  bottom: '1274326246',
+  bottom: '4042767848',
 };
 
 const jsonLd: unknown[] = [
@@ -197,7 +197,7 @@ const relatedLinks = related.map((r) => ({ ...r, href: rewriteHref(r.href) }));
     )}
   </section>
 
-  <AdSlot slot={AD_SLOTS.inContent} label={isGu ? 'જાહેરાત' : 'In-content advertisement'} />
+  <AdSlot slot={AD_SLOTS.inContent} label={isGu ? 'જાહેરાત' : 'In-content advertisement'} lazy={true} />
 
   {faq.length > 0 && (
     <section id="faq" class="band">
