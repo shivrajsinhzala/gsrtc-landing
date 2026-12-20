@@ -294,10 +294,10 @@ const FEATURE_PAGES = [
   <h2 class="reveal">GSRTC bus service classes &amp; speed classification</h2>
   <p class="reveal">Gujarat ST categorizes its fleet into distinct transit classes designed for different travel lengths and budgets:</p>
   <ul class="reveal">
-    <li><b>Local / Ordinary (Palli):</b> Stops at all designated rural halts and village junctions. Tariff is approximately ₹0.80 per passenger-km.</li>
-    <li><b>Express (3x2 seating):</b> Direct district-to-district service stopping only at taluka headquarters and major junctions. Tariff ~₹0.95/km.</li>
-    <li><b>Gurjarnagri (2x2 seating):</b> Comfortable long-distance pushback seating with fewer intermediate stops. Tariff ~₹1.05/km.</li>
-    <li><b>Non-AC Sleeper &amp; AC Sleeper:</b> Overnight intercity journeys connecting Saurashtra, South Gujarat, North Gujarat, and interstate destinations. Tariff ~₹1.25 to ₹1.60/km.</li>
+    <li><b>Local / Ordinary (Palli):</b> Stops at all designated rural halts and village junctions. Estimated tariff ~₹0.90–₹0.95 per passenger-km.</li>
+    <li><b>Express (3x2 seating):</b> Direct district-to-district service stopping only at taluka headquarters and major junctions. Estimated tariff ~₹0.95–₹1.05/km.</li>
+    <li><b>Gurjarnagri (2x2 seating):</b> Comfortable long-distance pushback seating with fewer intermediate stops. Estimated tariff ~₹1.05–₹1.15/km.</li>
+    <li><b>Non-AC Sleeper &amp; AC Sleeper:</b> Overnight intercity journeys connecting Saurashtra, South Gujarat, North Gujarat, and interstate destinations. Estimated tariff ~₹1.25–₹1.40/km (Non-AC) to ~₹1.60–₹2.00/km (AC Sleeper).</li>
   </ul>
 
   <h2 class="reveal">Direct Gujarat ST route timetable guides</h2>
@@ -338,10 +338,10 @@ const FEATURE_PAGES = [
       { q: 'What is the earliest and latest GSRTC bus timing in Gujarat?', a: 'First intercity GSRTC buses typically depart between 04:30 AM and 05:30 AM. High-density corridors like Ahmedabad–Vadodara, Ahmedabad–Rajkot, and Surat–Vadodara operate continuous round-the-clock and late-night services until 23:45 PM.' },
       { q: 'Can I search ST bus timetable between rural village stops?', a: 'Yes. ST Tracker indexes all 19,026 official GSRTC station stops and pickup points across Gujarat, allowing commuters to search direct connections as well as intermediate express stops.' },
       { q: 'Does the timetable show live delays or only fixed schedule?', a: 'ST Tracker displays both: the official scheduled departure timetable and live AIS-140 GPS delay minutes for buses already in transit on the road.' },
-      { q: 'How do I check GSRTC bus ticket price with the timetable?', a: 'Estimated fares for Ordinary (~₹0.80/km), Express (~₹0.95/km), and Gurjarnagri (~₹1.05/km) are displayed in our fare chart guide. Advance reservation tickets can be booked online via GSRTC portal or redBus.' },
+      { q: 'How do I check GSRTC bus ticket price with the timetable?', a: 'Estimated 2026 fares for Ordinary (~₹0.90–₹0.95/km), Express (~₹0.95–₹1.05/km), Gurjarnagri (~₹1.05–₹1.15/km), and Sleeper (~₹1.25–₹1.40/km) are shown in our fare guide. Check exact checkout fares and book advance tickets on gsrtc.in.' },
     ],
     related: [
-      { href: '/', label: 'Live GSRTC ST bus tracking map & timetable hub' },
+      { href: '/', label: 'GSRTC live tracking map & ST bus timetable hub' },
       { href: '/gsrtc-bus-fare-ticket-price', label: 'GSRTC bus fare chart and ticket price calculator' },
       { href: '/gsrtc-online-booking-pnr-tracking', label: 'GSRTC PNR tracking & online ticket booking status' },
       { href: '/gsrtc-bus-pass-online', label: 'GSRTC e-Pass login, student pass apply & status' },
@@ -896,36 +896,36 @@ const FEATURE_PAGES = [
     slug: 'gsrtc-bus-fare-ticket-price',
     plateForm: false,
     title: 'GSRTC Bus Fare Calculator & Ticket Price Chart',
-    description: 'Official GSRTC bus ticket price chart and fare calculator. See per km fare rates across Ordinary, Express, Gurjarnagri, Sleeper, and Volvo buses in Gujarat.',
+    description: 'Estimated 2026 GSRTC bus ticket price chart and per-km fare guide across Ordinary, Express, Gurjarnagri, Sleeper, and Volvo buses in Gujarat.',
     crumbLabel: 'GSRTC bus fare & ticket price',
     h1: 'GSRTC bus fare calculator and ticket price chart',
-    lede: 'Planning an ST bus trip in Gujarat? Here is how GSRTC calculates bus fares per kilometer across all service types, with minimum fares and child concession rules.',
+    lede: 'Planning an ST bus trip in Gujarat? Here is how GSRTC estimates bus fares per kilometer across service classes (reflecting the March 2025 +10% and January 2026 +3% revisions), plus minimum fares and child concession rules.',
     body: `
   <div class="utility-action-box google-anno-skip">
-    <h3>Official GSRTC Bus Ticket Price &amp; Fare Slabs 2026</h3>
-    <p>Standard per-kilometer basic tariff rates across Gujarat ST service classes:</p>
+    <h3>Estimated GSRTC Bus Ticket Price &amp; Per-Km Fare Guide (2026)</h3>
+    <p>Approximate per-kilometer tariff ranges across Gujarat ST service classes (confirm exact stage fares on <a href="https://gsrtc.in" target="_blank" rel="noopener">gsrtc.in</a>):</p>
     <div class="utility-action-badges">
-      <span class="utility-badge highlight">Ordinary: ₹0.95–₹1.05 / km</span>
-      <span class="utility-badge">Express: ₹1.15–₹1.25 / km</span>
-      <span class="utility-badge">Gurjarnagri: ₹1.35–₹1.45 / km</span>
-      <span class="utility-badge">Sleeper: ₹1.70–₹1.85 / km</span>
-      <span class="utility-badge">Volvo: ₹2.40–₹2.70 / km</span>
+      <span class="utility-badge highlight">Ordinary: ~₹0.90–₹0.95 / km</span>
+      <span class="utility-badge">Express: ~₹0.95–₹1.05 / km</span>
+      <span class="utility-badge">Gurjarnagri: ~₹1.05–₹1.15 / km</span>
+      <span class="utility-badge">Sleeper: ~₹1.25–₹1.40 / km</span>
+      <span class="utility-badge">Volvo AC: ~₹2.00–₹2.50 / km</span>
     </div>
   </div>
 
   <h2 class="reveal">How GSRTC calculates bus fares</h2>
-  <p class="reveal">GSRTC fares are regulated by the Gujarat State Transport Authority and calculated per passenger kilometer (based on a stage system where 1 stage equals 6 km). The final ticket fare includes the basic distance tariff, passenger tax, toll surcharge, and a nominal passenger amenities cess.</p>
+  <p class="reveal">GSRTC fares are regulated by the Gujarat State Transport Authority and calculated per passenger kilometer on a 6 km stage system (including the 10% revision in March 2025 and the 3% revision from 1 January 2026, where 0–9 km trips remained unchanged and 10–60 km rose by ₹1). The final ticket fare includes basic distance tariff, passenger tax, toll surcharge, and amenities cess.</p>
 
-  <h2 class="reveal">Bus fare rate per kilometer by service type</h2>
+  <h2 class="reveal">Estimated bus fare rate per kilometer by service type</h2>
   <div class="table-wrap google-anno-skip">
   <table class="reveal">
-    <tr><th>Bus Service Class</th><th>Rate Per Km (Approx)</th><th>Minimum Fare</th><th>Best For</th></tr>
-    <tr><td>Ordinary / Local (Silver/Blue)</td><td>₹0.95 – ₹1.05 / km</td><td>₹10 (1 stage)</td><td>Short rural trips &amp; village halts</td></tr>
-    <tr><td>Express (Green/Cream)</td><td>₹1.15 – ₹1.25 / km</td><td>₹15</td><td>Taluka &amp; intercity travel</td></tr>
-    <tr><td>Gurjarnagri 2x2 (Saffron)</td><td>₹1.35 – ₹1.45 / km</td><td>₹20</td><td>Medium-to-long distance 2x2 comfort</td></tr>
-    <tr><td>Non-AC Sleeper (2x1)</td><td>₹1.70 – ₹1.85 / km</td><td>₹50</td><td>Overnight journeys across regions</td></tr>
-    <tr><td>AC Sleeper (2x1)</td><td>₹2.10 – ₹2.30 / km</td><td>₹80</td><td>Long-haul overnight comfort with AC</td></tr>
-    <tr><td>Volvo / Scania Multi-Axle</td><td>₹2.40 – ₹2.70 / km</td><td>₹100</td><td>Expressway executive intercity travel</td></tr>
+    <tr><th>Bus Service Class</th><th>Estimated Rate Per Km</th><th>Minimum Fare</th><th>Best For</th></tr>
+    <tr><td>Ordinary / Local (Silver/Blue)</td><td>~₹0.90 – ₹0.95 / km</td><td>₹10 (1 stage)</td><td>Short rural trips &amp; village halts</td></tr>
+    <tr><td>Express (Green/Cream)</td><td>~₹0.95 – ₹1.05 / km</td><td>₹15</td><td>Taluka &amp; intercity travel</td></tr>
+    <tr><td>Gurjarnagri 2x2 (Saffron)</td><td>~₹1.05 – ₹1.15 / km</td><td>₹20</td><td>Medium-to-long distance 2x2 comfort</td></tr>
+    <tr><td>Non-AC Sleeper (2x1)</td><td>~₹1.25 – ₹1.40 / km</td><td>₹50</td><td>Overnight journeys across regions</td></tr>
+    <tr><td>AC Sleeper (2x1)</td><td>~₹1.60 – ₹2.00 / km</td><td>₹80</td><td>Long-haul overnight comfort with AC</td></tr>
+    <tr><td>Volvo / AC Seater Multi-Axle</td><td>~₹2.00 – ₹2.50 / km</td><td>₹100</td><td>Expressway executive intercity travel</td></tr>
   </table>
   </div>
 
@@ -1615,7 +1615,7 @@ function genericRoutePage({ slug, a, b, crumbLabel, extra }) {
     <tr><th>Typical Journey Duration</th><td>${facts.time}</td></tr>
     <tr><th>Primary Highway Corridor</th><td>${facts.highway}</td></tr>
     <tr><th>Daily Service Frequency</th><td>Departures every 20 to 45 minutes · First bus ~05:00 AM · Last bus ~23:30 PM</td></tr>
-    <tr><th>Estimated Ticket Fare</th><td>Ordinary ~₹0.80/km · Express ~₹0.95/km · Gurjarnagri ~₹1.05/km · Sleeper ~₹1.25/km</td></tr>
+    <tr><th>Estimated Ticket Fare</th><td>Ordinary ~₹0.90–₹0.95/km · Express ~₹0.95–₹1.05/km · Gurjarnagri ~₹1.05–₹1.15/km · Sleeper ~₹1.25–₹1.40/km</td></tr>
     <tr><th>Operating Bus Classes</th><td>Express (3x2), Gurjarnagri (2x2 pushback), Sleeper, AC Volvo</td></tr>
     <tr><th>Live GPS Telematics</th><td>AIS-140 tracking refreshed every ~20s</td></tr>
   </table>
@@ -1633,12 +1633,12 @@ function genericRoutePage({ slug, a, b, crumbLabel, extra }) {
           label: `${c.name} ST bus tracker`,
         })),
       { href: '/gsrtc-bus-timetable', label: 'GSRTC bus timetable between any two stations' },
-      { href: '/gsrtc-bus-fare-ticket-price', label: 'Official GSRTC bus ticket price chart and fare calculator' },
+      { href: '/gsrtc-bus-fare-ticket-price', label: 'GSRTC bus ticket price chart and fare guide' },
     ],
     faq: [
       {
         q: `What is the GSRTC bus ticket fare from ${a.name} to ${b.name}?`,
-        a: `GSRTC bus fares between ${a.name} and ${b.name} depend on service category across the ${facts.dist} corridor: Ordinary/Local is roughly ₹0.80 per km, Express is approximately ₹0.95 per km, and Gurjarnagri 2x2 is about ₹1.05 per km. Exact ticket prices and advance reservations are accessible via ST Tracker and the official booking portal.`,
+        a: `GSRTC bus fares between ${a.name} and ${b.name} depend on service category across the ${facts.dist} corridor: Ordinary/Local is roughly ₹0.90–₹0.95 per km, Express is approximately ₹0.95–₹1.05 per km, Gurjarnagri 2x2 is about ₹1.05–₹1.15 per km, and Non-AC Sleeper is roughly ₹1.25–₹1.40 per km (exact fares vary by stage and toll; confirm on gsrtc.in).`,
       },
       {
         q: `What is the first and last GSRTC bus timing from ${a.name} to ${b.name}?`,
@@ -1723,7 +1723,7 @@ function timetableRoutePage(def, ab, ba) {
     p.typicalMins ? `<tr><th>Journey time</th><td>Usually ${duration(p.typicalMins)}${p.quickMins ? ` · quickest about ${duration(p.quickMins)}` : ''}</td></tr>` : '',
     `<tr><th>Bus types</th><td>${typeList(p.types)}</td></tr>`,
     facts ? `<tr><th>Primary Highway Corridor</th><td>${facts.highway}</td></tr>` : '',
-    `<tr><th>Estimated Ticket Fare</th><td>Ordinary ~₹0.80/km · Express ~₹0.95/km · Gurjarnagri ~₹1.05/km · Sleeper ~₹1.25/km</td></tr>`,
+    `<tr><th>Estimated Ticket Fare</th><td>Ordinary ~₹0.90–₹0.95/km · Express ~₹0.95–₹1.05/km · Gurjarnagri ~₹1.05–₹1.15/km · Sleeper ~₹1.25–₹1.40/km</td></tr>`,
   ].filter(Boolean).join('\n    ');
 
   const faq = [
