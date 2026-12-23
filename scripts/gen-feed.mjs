@@ -13,6 +13,7 @@ import { PAGES } from '../src/data/pages.data.mjs';
 // Depot pages are a separate set (see src/pages/[slug].astro for why they are not in PAGES),
 // but they are real published pages and belong in the feed like any other.
 import { DEPOT_PAGES } from '../src/data/depots.data.mjs';
+import { CITY_BUS_PAGES } from '../src/data/citybus.data.mjs';
 import { POSTS } from '../src/data/posts.mjs';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -34,7 +35,7 @@ const items = [
   },
   ...HAND_WRITTEN,
   ...POSTS.map((p) => ({ slug: `blog/${p.slug}`, title: p.title, description: p.description })),
-  ...[...PAGES, ...DEPOT_PAGES].map((p) => ({ slug: p.slug, title: p.title, description: p.description })),
+  ...[...PAGES, ...DEPOT_PAGES, ...CITY_BUS_PAGES].map((p) => ({ slug: p.slug, title: p.title, description: p.description })),
 ];
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

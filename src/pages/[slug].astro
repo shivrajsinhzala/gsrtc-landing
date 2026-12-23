@@ -2,6 +2,7 @@
 import ContentPage from '../layouts/ContentPage.astro';
 import { PAGES } from '../data/pages.data.mjs';
 import { DEPOT_PAGES } from '../data/depots.data.mjs';
+import { CITY_BUS_PAGES } from '../data/citybus.data.mjs';
 
 /**
  * The 53 guide, route and city pages, from the same data file the old generator script read.
@@ -17,7 +18,7 @@ import { DEPOT_PAGES } from '../data/depots.data.mjs';
  * They do belong in the feed, which is why gen-feed.mjs reads both.
  */
 export function getStaticPaths() {
-  return [...PAGES, ...DEPOT_PAGES].map((page) => ({
+  return [...PAGES, ...DEPOT_PAGES, ...CITY_BUS_PAGES].map((page) => ({
     params: { slug: page.slug },
     props: { page },
   }));

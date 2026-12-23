@@ -1921,6 +1921,7 @@ const CITY_PAGES = Object.entries(CITY_ROUTES).map(([key, destinations]) => {
     h1: hubPage?.h1 || `${city.name} ST bus tracker & timetable`,
     lede: hubPage?.lede || `Track any GSRTC bus running to or from ${city.name}, live — by plate, route schedule, or direct depot departure countdowns.`,
     body: `${hubPage?.body || ''}
+  ${key === 'vadodara' ? '<p class="reveal"><b>Looking for the city bus?</b> The electric buses inside Vadodara run to their own times. See the <a href="/vadodara-city-bus-timetable">Vadodara city bus timetable</a>.</p>' : ''}
   <h2 class="reveal">Popular routes from ${city.name}</h2>
   <ul class="reveal">
       ${routeLinks}
