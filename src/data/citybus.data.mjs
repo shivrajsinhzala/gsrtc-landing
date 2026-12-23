@@ -35,7 +35,7 @@ function longest(list) {
   for (let i = 1; i < list.length; i++) if (list[i] - list[i - 1] > best[1] - best[0]) best = [list[i - 1], list[i]];
   return best;
 }
-const part = (list, a, b) => list.filter((m) => m >= a && m < b).map(clock).join(', ') || 'None';
+const part = (list, a, b) => list.filter((m) => m >= a && m < b).map((m) => clock(m).replace(' ', '&nbsp;')).join(', ') || 'None';
 
 const routes = DATA.map((r) => ({ ...r, ...META[r.key], id: r.key.toLowerCase().replace(/_/g, '-') }));
 
