@@ -18,7 +18,7 @@ export const ui = {
     "navGuides": "Guides",
     "openApp": "Open the app",
     "eyebrow": "<span class=\"live-dot-pulse\"></span> Free · Real-Time GPS · No Account",
-    "h1": "GSRTC Bus Tracker",
+    "h1": "GSRTC Bus Tracking",
     "lede": "GSRTC live tracking for Gujarat ST buses — watch your bus move live on the map, see where it is now, and check when it reaches your stop.",
     "plateLabel": "Bus number plate",
     "track": "Track",
@@ -275,8 +275,8 @@ export const ui = {
 /** What Google shows in the result, per language. */
 export const meta = {
   "en": {
-    "title": "GSRTC Live Tracking & Bus Timetable — Gujarat ST Bus Status",
-    "description": "GSRTC live tracking for Gujarat ST buses on a map plus real-time timetables across 19,026 stations. Check live GPS bus location, arrival countdowns & delays."
+    "title": "GSRTC Bus Tracking & Time Table: Track Gujarat ST Bus",
+    "description": "GSRTC bus tracking by bus number, route or PNR. Check Gujarat ST bus timings across 19,026 stations. Free, no login."
   },
   "gu": {
     "title": "GSRTC Bus Tracker & ટાઈમટેબલ — લાઈવ ગુજરાત ST બસ ટ્રેકિંગ",
