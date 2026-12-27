@@ -20,7 +20,8 @@ const cityName = (key: keyof typeof CITY) => (lang === 'gu' ? CITY[key].guj : CI
         <img src="/icons/icon.svg" alt="GSRTC Bus Tracker logo" width="36" height="36" decoding="async" />
         <span><b>GSRTC Bus Tracker</b><small><Fragment set:html={t.brandSub} /></small></span>
       </a>
-      <p class="foot-desc"><Fragment set:html={t.footDesc} /></p>
+      {/* Google was showing this repeated line as the search snippet instead of each page's description. */}
+      <p class="foot-desc" data-nosnippet><Fragment set:html={t.footDesc} /></p>
       <div class="foot-status-badge">
         <span class="live-dot-pulse"></span>
         <span><Fragment set:html={t.footLiveStatus} /></span>
