@@ -789,8 +789,11 @@ ins.adsbygoogle[data-ad-status="unfilled"],
   text-transform: uppercase;
   user-select: none;
 }
+/* In-page ads only. A bare `ins.adsbygoogle` here also restyled Google's own overlays (bottom
+   anchor, full-screen and side ads), which set their own size and position. */
 .google-auto-placed,
-ins.adsbygoogle {
+.google-auto-placed > ins.adsbygoogle,
+ins.adsbygoogle.ad-slot {
   display: block !important;
   width: 100% !important;
   max-width: var(--wrap) !important;
