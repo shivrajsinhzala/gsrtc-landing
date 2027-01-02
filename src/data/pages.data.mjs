@@ -5,6 +5,7 @@
  * (scripts/seed-stations.json). Every route page links using real valid station IDs.
  */
 
+import { VOLVO_LINKS } from './volvo.data.mjs';
 import {
   directionTimetable, timetableHtml, sourceNote, summaryLine, typeList, clock12, duration, latestOf,
   hubTimetable, hubHtml,
@@ -1965,6 +1966,13 @@ const CITY_PAGES = Object.entries(CITY_ROUTES).map(([key, destinations]) => {
 });
 
 export const PAGES = [...FEATURE_PAGES, ...ROUTE_PAIRS, ...CITY_PAGES];
+
+// The Volvo timetable pages (volvo.data.mjs) are linked first from the pages their searches land on today.
+for (const [slug, links] of Object.entries(VOLVO_LINKS)) {
+  const page = PAGES.find((p) => p.slug === slug);
+  if (!page) throw new Error(`VOLVO_LINKS: no page ${slug}`);
+  page.related = [...links, ...page.related];
+}
 
 /** City pages that carry a bus-stand timetable: their sitemap date is the hub data's. */
 export const HUB_SLUGS = new Set(Object.keys(CITY_ROUTES).filter((k) => hubTimetable(CITY[k].id)).map((k) => `${k}-st-bus-tracker`));

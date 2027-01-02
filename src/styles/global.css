@@ -114,6 +114,8 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+/* Linked headings stop below the sticky header instead of behind it. */
+h2[id], h3[id] { scroll-margin-top: 8rem; }
 /* The only focus styling that existed before this was the skip link and the search field's own
    :focus-within ring — everything else (nav, theme button, language switch, every CTA, FAQ
    summaries, footer links) fell back to the browser default. Chrome's own default ring does

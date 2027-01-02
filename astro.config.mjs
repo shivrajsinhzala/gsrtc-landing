@@ -1,6 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { VOLVO_PAGES } from './src/data/volvo.data.mjs';
+import { VOLVO_CHECKED } from './src/data/volvo.gen.mjs';
 import { TIMETABLE_SLUGS, HUB_SLUGS } from './src/data/pages.data.mjs';
 import { TIMETABLES_GENERATED_AT, HUBS_GENERATED_AT } from './src/data/timetables.mjs';
 
@@ -60,6 +62,7 @@ export default defineConfig({
         if (HUBS_GENERATED_AT && HUB_SLUGS.has(path.slice(1))) {
           item.lastmod = HUBS_GENERATED_AT;
         }
+        if (VOLVO_PAGES.some((p) => `/${p.slug}` === path)) item.lastmod = `${VOLVO_CHECKED}T00:00:00+05:30`;
         if (path === '/' || path === '/gu') {
           item.priority = 1.0;
           item.changefreq = 'daily';
